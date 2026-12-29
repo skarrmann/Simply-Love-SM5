@@ -44,7 +44,7 @@ af[#af+1] = Def.Quad{
 		if ThemePrefs.Get("RainbowMode") then
 			self:diffusealpha(0.9)
 		end
-		if ThemePrefs.Get("VisualStyle") == "Technique" then
+		if ThemePrefs.Get("VisualStyle") == "Technique" or ThemePrefs.Get("VisualStyle") == "Transistor" then
 			self:diffusealpha(0.75)
 		end
 	end
@@ -52,6 +52,7 @@ af[#af+1] = Def.Quad{
 
 -- "Look at this graph."  –Some sort of meme on The Internet
 af[#af+1] = LoadActor("./Graphs.lua", player)
+af[#af+1] = LoadActor("./Graphs-bg.lua", player)
 
 -- list of modifiers used by this player for this song
 af[#af+1] = LoadActor("./PlayerModifiers.lua", player)

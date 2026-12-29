@@ -32,7 +32,11 @@ local determineFilterAlphas = function()
     local alphas = {}
     for player in ivalues(Players) do
         local pn = ToEnumShortString(player)
+<<<<<<< HEAD
         alphas[player] = clamp(FilterAlpha[SL[pn].ActiveModifiers.BackgroundFilter]/100 or 0, 0.25, 0.9)
+=======
+        alphas[player] = clamp((SL[pn].ActiveModifiers.BackgroundFilter or 0)/100, 0.25, 0.9)
+>>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
     end
     return alphas
 end
@@ -87,8 +91,9 @@ for player in ivalues(Players) do
         if SL[ToEnumShortString(player)].ActiveModifiers.NPSGraphAtTop or ThemePrefs.Get("EnableTournamentMode") then
             local pn = ToEnumShortString(player)
             local IsEX = SL[pn].ActiveModifiers.ShowExScore
+            if ThemePrefs.Get("TournamentMode") ~= "Off" then IsEX = ThemePrefs.Get("TournamentMode") == "EX" and true or false end
 
-            af[#af+1] = LoadFont("Wendy/_wendy monospace numbers")..{
+            af[#af+1] = LoadFont(ThemePrefs.Get("ThemeFont") .. " numbers")..{
                 Text="0.00",
                 InitCommand=function(self)
                     self:valign(1):horizalign(right)
@@ -133,7 +138,18 @@ af[#af+1] = Def.Banner{
     CurrentSongChangedMessageCommand=function(self)
 		self:LoadFromSong( GAMESTATE:GetCurrentSong() )
 		self:setsize(418,164):zoom(0.3):addy(70)
-        self:SetDecodeMovie(ThemePrefs.Get("AnimateBanners"))
+		self:SetDecodeMovie(ThemePrefs.Get("AnimateBanners"))
+    end
+}
+af[#af+1] = Def.Banner{
+    CurrentSongChangedMessageCommand=function(self)
+		if GAMESTATE:IsCourseMode() then
+			self:LoadFromCourse( GAMESTATE:GetCurrentCourse() )
+		else
+			self:LoadFromSongGroup( GAMESTATE:GetCurrentSong():GetGroupName() )
+		end
+		self:setsize(418,164):zoom(0.25):addy(125)
+		self:SetDecodeMovie(ThemePrefs.Get("AnimateBanners"))
     end
 }
 

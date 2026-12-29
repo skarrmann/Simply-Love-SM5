@@ -53,7 +53,7 @@ t[#t+1] = Def.Quad{
 		if ThemePrefs.Get("RainbowMode") then
 			self:diffusealpha(0.9)
 		end
-		if ThemePrefs.Get("VisualStyle") == "Technique" then
+		if ThemePrefs.Get("VisualStyle") == "Technique" or ThemePrefs.Get("VisualStyle") == "Transistor" then
 			self:diffusealpha(0.5)
 		end
 	end
@@ -77,7 +77,7 @@ for RowNumber=-2, 2 do
 		end
 	}
 
-	Grid[#Grid+1] = LoadFont("Common Bold")..{
+	Grid[#Grid+1] = LoadFont(ThemePrefs.Get("ThemeFont") .. " Bold")..{
 		Name="Meter_"..(RowNumber + 3),
 		InitCommand=function(self)
 			local height = 28

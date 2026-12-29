@@ -50,9 +50,12 @@ end
 -- -----------------------------------------------------------------------
 -- get timing window in milliseconds
 
-GetTimingWindow = function(n, mode)
+GetTimingWindow = function(n, mode, tenms)
 	local prefs = SL.Preferences[mode or SL.Global.GameMode]
 	local scale = PREFSMAN:GetPreference("TimingWindowScale")
+	if mode == "FA+" and tenms and n == 1 then
+		return 0.0085 * scale + prefs.TimingWindowAdd
+	end
 	return prefs["TimingWindowSecondsW"..n] * scale + prefs.TimingWindowAdd
 end
 
@@ -84,6 +87,12 @@ GetWorstJudgment = function(offsets)
 	for i in ivalues(offsets) do
 		if i[2] ~= "Miss" then
 			local judgment = DetermineTimingWindow(i[2])
+			if worst_judgment < judgment then
+				worst_judgment = judgment
+			end
+		end
+		if i[6] then
+			local judgment = DetermineTimingWindow(i[7])
 			if worst_judgment < judgment then
 				worst_judgment = judgment
 			end
@@ -434,9 +443,9 @@ GetStepsCredit = function(player)
 		-- credit
 		if steps:GetAuthorCredit() ~= "" then t[#t+1] = steps:GetAuthorCredit() end
 		-- description
-		if steps:GetDescription() ~= "" then t[#t+1] = steps:GetDescription() end
+		if steps:GetDescription() ~= "" and steps:GetDescription() ~= steps:GetAuthorCredit() then t[#t+1] = steps:GetDescription() end
 		-- chart name
-		if steps:GetChartName() ~= "" then t[#t+1] = steps:GetChartName() end
+		if steps:GetChartName() ~= "" and steps:GetChartName() ~= steps:GetAuthorCredit() and steps:GetChartName() ~= steps:GetDescription() then t[#t+1] = steps:GetChartName() end
 	end
 
 	return t
@@ -531,6 +540,19 @@ GetHoldJudgments = function()
 	return hold_graphics
 end
 
+GetHeldMissGraphics = function()
+	local path = THEME:GetCurrentThemeDirectory().."Graphics/_HeldMiss/"
+	local files = FILEMAN:GetDirListing(path)
+	local held_miss = {}
+
+	for i,filename in ipairs(files) do
+			table.insert(held_miss, filename)
+	end
+	held_miss[#held_miss+1] = "None"
+
+	return held_miss
+end
+
 
 -- -----------------------------------------------------------------------
 -- GetComboFonts returns a table of strings that match valid ComboFonts for use in Gameplay
@@ -601,7 +623,37 @@ IsW0Judgment = function(params, player)
 	if params.TapNoteScore == "TapNoteScore_W1" and SL.Global.GameMode == "ITG" then
 		local prefs = SL.Preferences["FA+"]
 		local scale = PREFSMAN:GetPreference("TimingWindowScale")
+		local pn = ToEnumShortString(player)
 		local W0 = prefs["TimingWindowSecondsW1"] * scale + prefs["TimingWindowAdd"]
+
+		local offset = math.abs(params.TapNoteOffset)
+		if offset <= W0 then
+			return true
+		end
+	elseif params.TapNoteScore == "TapNoteScore_W1" and SL.Global.GameMode == "FA+" then
+		local prefs = SL.Preferences["FA+"]
+		local scale = PREFSMAN:GetPreference("TimingWindowScale")
+		local pn = ToEnumShortString(player)
+		local W0 = prefs["TimingWindowSecondsW1"] * scale + prefs["TimingWindowAdd"]
+		
+		local offset = math.abs(params.TapNoteOffset)
+		if offset <= W0 then
+			return true
+		end
+	end
+	return false
+end
+
+IsW010Judgment = function(params, player)
+	if params.Player ~= player then return false end
+	if params.HoldNoteScore then return false end
+	
+	-- Only check/update FA+ count if we received a TNS in the top window.
+	if params.TapNoteScore == "TapNoteScore_W1" and SL.Global.GameMode == "ITG"  then
+		local prefs = SL.Preferences["FA+"]
+		local scale = PREFSMAN:GetPreference("TimingWindowScale")
+		local pn = ToEnumShortString(player)
+		local W0 = 0.0085 * scale + prefs["TimingWindowAdd"]
 
 		local offset = math.abs(params.TapNoteOffset)
 		if offset <= W0 then
@@ -647,25 +699,29 @@ GetExJudgmentCounts = function(player)
 
 	local TNS = { "W1", "W2", "W3", "W4", "W5", "Miss" }
 
-    if SL.Global.GameMode == "ITG" then
-		for window in ivalues(TNS) do
-			-- Get the count.
-			local number = stats:GetTapNoteScores( "TapNoteScore_"..window )
-			-- We need to extract the W0 count in ITG mode.
-			if window == "W1" then
-				local faPlus = SL[pn].Stages.Stats[SL.Global.Stages.PlayedThisGame + 1].ex_counts.W0_total
-				-- Subtract FA+ count from the overall fantastic window count.
-				number = number - faPlus
-				-- Populate the two numbers.
-				counts["W0"] = faPlus
-				counts["W1"] = number
-			else
-				if ((window ~= "W4" and window ~= "W5") or
-						-- Only populate decent and way off windows if they're active.
-						(window == "W4" and SL[pn].ActiveModifiers.TimingWindows[4]) or
-						(window == "W5" and SL[pn].ActiveModifiers.TimingWindows[5])) then
-					counts[window] = number
-				end
+	for window in ivalues(TNS) do
+		-- Get the count.
+		local number = stats:GetTapNoteScores( "TapNoteScore_"..window )
+		-- We need to extract the W0 count in ITG mode.
+		if window == "W1" and SL.Global.GameMode == "ITG" then
+			local faPlus = SL[pn].Stages.Stats[SL.Global.Stages.PlayedThisGame + 1].ex_counts.W0_total
+			local faPlus10 = SL[pn].Stages.Stats[SL.Global.Stages.PlayedThisGame + 1].ex_counts.W010_total
+			-- Subtract FA+ count from the overall fantastic window count.
+			local number10 = number - faPlus10
+			number = number - faPlus
+			
+			-- Populate the two numbers.
+			counts["W0"] = faPlus
+			counts["W010"] = faPlus10
+			counts["W1"] = number
+			counts["W110"] = number10
+			
+		else
+			if ((window ~= "W4" and window ~= "W5") or
+					-- Only populate decent and way off windows if they're active.
+					(window == "W4" and SL[pn].ActiveModifiers.TimingWindows[4]) or
+					(window == "W5" and SL[pn].ActiveModifiers.TimingWindows[5])) then
+				counts[window] = number
 			end
 		end
 	end
@@ -745,6 +801,7 @@ CalculateExScore = function(player, ex_counts, use_actual_w0_weight)
 		total_points = total_points + totalMines * SL.ExWeights["HitMine"];
 	end
 
+	local FAplus = (SL.Metrics[SL.Global.GameMode].PercentScoreWeightW1 == SL.Metrics[SL.Global.GameMode].PercentScoreWeightW2)
 	local keys = { "W0", "W1", "W2", "W3", "W4", "W5", "Miss", "Held", "LetGo", "HitMine" }
 	local counts = ex_counts or SL[ToEnumShortString(player)].Stages.Stats[SL.Global.Stages.PlayedThisGame + 1].ex_counts
 	-- Just for validation, but shouldn't happen in normal gameplay.
@@ -755,6 +812,80 @@ CalculateExScore = function(player, ex_counts, use_actual_w0_weight)
 		if value ~= nil then
 			total_points = total_points + value * SL.ExWeights[key]
 		end
+	end
+	
+	-- Run calculation for ex_counts custom keys
+	if ex_counts and counts["Holds"] and counts["Rolls"] and counts["Mines"] then
+		total_points = total_points + ((counts["Holds"] + counts["Rolls"]) * SL.ExWeights["Held"])
+		total_points = total_points + (counts["Mines"] * SL.ExWeights["HitMine"])
+	end
+
+	return math.max(0, math.floor(total_points/total_possible * 10000) / 100), total_points, total_possible
+end
+
+-- -----------------------------------------------------------------------
+-- Calculate the EX score given for a given player.
+--
+-- The ex_counts default to those computed in BGAnimations/ScreenGameplay underlay/TrackExScoreJudgments.lua
+-- They are computed from the HoldNoteScore and TapNotScore from the JudgmentMessageCommands.
+-- We look for the following keys:
+-- {
+--             "W010" -> the fantasticPlus count for 10ms window
+--             "W0" -> the fantasticPlus count
+--             "W110" -> the fantastic count for 10ms window
+--             "W2" -> the excellent count
+--             "W3" -> the great count
+--             "W4" -> the decent count
+--             "W5" -> the way off count
+--           "Miss" -> the miss count
+--           "Held" -> the number of holds/rolds held
+--          "LetGo" -> the number of holds/rolds dropped
+--        "HitMine" -> total number of mines hit
+-- }
+--
+-- The W0 weight may have been modified for Tournament mode purposes.
+-- Use the optional boolean argument use_actual_w0_weight to choose to fallback to the proper W0 weight.
+CalculateHardExScore = function(player, ex_counts, use_actual_w0_weight)
+	-- No EX scores in Casual mode, just return some dummy number early.
+	if SL.Global.GameMode == "Casual" then return 0 end
+	local StepsOrTrail = (GAMESTATE:IsCourseMode() and GAMESTATE:GetCurrentTrail(player)) or GAMESTATE:GetCurrentSteps(player)
+
+	local totalSteps = StepsOrTrail:GetRadarValues(player):GetValue( "RadarCategory_TapsAndHolds" )
+	local totalHolds = StepsOrTrail:GetRadarValues(player):GetValue( "RadarCategory_Holds" )
+	local totalRolls = StepsOrTrail:GetRadarValues(player):GetValue( "RadarCategory_Rolls" )
+
+	local W0Weight = use_actual_w0_weight and 3.5 or SL.HardExWeights["W010"]
+	local total_possible = totalSteps * W0Weight + (totalHolds + totalRolls) * SL.HardExWeights["Held"]
+
+	local total_points = 0
+
+	local po = GAMESTATE:GetPlayerState(player):GetPlayerOptions("ModsLevel_Preferred")
+
+	-- If mines are disabled, they should still be accounted for in EX Scoring based on the weight assigned to it.
+	-- Stamina community does often play with no-mines on, but because EX scoring is more timing centric where mines
+	-- generally have a negative weight, it's a better experience to make sure the EX score reflects that.
+	if po:NoMines() then
+		local totalMines = StepsOrTrail:GetRadarValues(player):GetValue( "RadarCategory_Mines" )
+	total_points = total_points + totalMines * SL.HardExWeights["HitMine"];
+	end
+
+	local FAplus = (SL.Metrics[SL.Global.GameMode].PercentScoreWeightW1 == SL.Metrics[SL.Global.GameMode].PercentScoreWeightW2)
+	local keys = { "W010", "W110", "W2", "W3", "W4", "W5", "Miss", "Held", "LetGo", "HitMine" }
+	local counts = ex_counts or SL[ToEnumShortString(player)].Stages.Stats[SL.Global.Stages.PlayedThisGame + 1].ex_counts
+	-- Just for validation, but shouldn't happen in normal gameplay.
+	if counts == nil then return 0 end
+
+	for key in ivalues(keys) do
+		local value = counts[key]
+		if value ~= nil then
+			total_points = total_points + value * SL.HardExWeights[key]
+		end
+	end
+
+	-- Run calculation for ex_counts custom keys
+	if ex_counts and counts["Holds"] and counts["Rolls"] and counts["Mines"] then
+		total_points = total_points + ((counts["Holds"] + counts["Rolls"]) * SL.HardExWeights["Held"])
+		total_points = total_points + (counts["Mines"] * SL.HardExWeights["HitMine"])
 	end
 
 	return math.max(0, math.floor(total_points/total_possible * 10000) / 100), total_points, total_possible
@@ -971,8 +1102,7 @@ end
 -- helper function for returning the player AF
 -- Works as expected in ScreenGameplay + Edit + Practice Mode
 --     arguments:  pn is short string PlayerNumber like "P1" or "P2"
---     returns:    the "PlayerP1" or "PlayerP2" ActorFrame in ScreenGameplay
---                 or, the unnamed equivalent in ScrenEdit
+--     returns:    the "PlayerP1" or "PlayerP2" ActorFrame
 GetPlayerAF = function(pn)
 	local topscreen = SCREENMAN:GetTopScreen()
 	if not topscreen then
@@ -980,13 +1110,12 @@ GetPlayerAF = function(pn)
 		return nil
 	end
 
-	local playerAF = nil
-
 	-- Get the player ActorFrame on ScreenGameplay
 	-- It's a direct child of the screen and named "PlayerP1" for P1
 	-- and "PlayerP2" for P2.
 	-- This naming convention is hardcoded in the SM5 engine.
 	--
+<<<<<<< HEAD
 	-- ScreenEdit does not name its player ActorFrame, but we can still find it.
 
 	-- find the player ActorFrame in edit mode
@@ -1016,6 +1145,8 @@ GetPlayerAF = function(pn)
 			playerAF = player_af
 		end
 	end
+=======
+>>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 	-- ScreenEdit does not name its player ActorFrame, but does set its alias to
 	-- "PlayerP1" or "PlayerP2". GetChild will return the child if either the
 	-- name or alias matches.

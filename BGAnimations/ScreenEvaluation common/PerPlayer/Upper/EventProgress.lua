@@ -1,5 +1,4 @@
 -- File to handle Event specific (ITL/RPG) progress such as song scores, ranking points, quest completions, etc.
--- if not IsServiceAllowed(SL.GrooveStats.AutoSubmit) or GAMESTATE:IsCourseMode() then return end
 
 -- Unsure if it's possible to detect whether the chat module pane is active, so check that the file exists
 local chatModule = FILEMAN:DoesFileExist(THEME:GetCurrentThemeDirectory() .. "Modules/TwitchChat.lua")
@@ -184,6 +183,16 @@ if IsUsingWideScreen() and (chatModule or #GAMESTATE:GetHumanPlayers() > 1) then
 	paneHeight = 180
 end
 
+-- Random Event logo - 400x400px
+-- TODO: SRPG Event logo dir
+local EventLogoDir = THEME:GetCurrentThemeDirectory() .. "Graphics/ITL Online/"
+logoFiles = findFiles(EventLogoDir,"png")
+if #logoFiles > 0 then	
+	logoImage = logoFiles[math.random(#logoFiles)]
+end
+local rpgLogoImage = THEME:GetPathG("", "_VisualStyles/SRPG10/logo_alt (doubleres).png")
+local rpgDailyImages = {}
+
 local af = Def.ActorFrame{
 	Name="EventProgress"..pn,
 
@@ -195,6 +204,29 @@ local af = Def.ActorFrame{
 	SetDataCommand=function(self, params)
 		if params.rpgData then
 			hasData = true
+			
+			-- check for dailies (TODO)
+			if params.rpgData["questsCompleted"] then
+				for quest in ivalues(params.rpgData["questsCompleted"]) do
+					if string.find(string.upper(quest["title"]), "UNAFFILIATED DAILY") then
+						rpgDailyImages[#rpgDailyImages+1] = THEME:GetPathG("", "Stamina RPG/daily (doubleres).png")
+					end
+					
+					if string.find(string.upper(quest["title"]), "SN DAILY") then
+						rpgDailyImages[#rpgDailyImages+1] = THEME:GetPathG("", "Stamina RPG/daily_sn (doubleres).png")
+					elseif string.find(string.upper(quest["title"]), "DPRT DAILY") then
+						rpgDailyImages[#rpgDailyImages+1] = THEME:GetPathG("", "Stamina RPG/daily_dprt (doubleres).png")
+					elseif string.find(string.upper(quest["title"]), "FE DAILY") then
+						rpgDailyImages[#rpgDailyImages+1] = THEME:GetPathG("", "Stamina RPG/daily_fe (doubleres).png")
+					elseif string.find(string.upper(quest["title"]), "NEP DAILY") then
+						rpgDailyImages[#rpgDailyImages+1] = THEME:GetPathG("", "Stamina RPG/daily_nep (doubleres).png")
+					end
+				end
+			end
+			if #rpgDailyImages > 0 then
+				self:queuecommand("DailyBadges")
+			end
+			
 			local rpgString = CreateRPGBody(params.rpgData)
 			ScaleAndColorizeBody(
 				self:GetChild("BodyText"),
@@ -214,10 +246,12 @@ local af = Def.ActorFrame{
 					break
 				end
 			end
+			self:queuecommand("RPG")
 		-- TODO: Add support for when a song is in both RPG and ITL
 		elseif params.itlData and not hasData then
 			hasData = true
 			local itlString = CreateITLBody(params.itlData)
+			
 			ScaleAndColorizeBody(
 				self:GetChild("BodyText"),
 				itlString,
@@ -259,6 +293,33 @@ local af = Def.ActorFrame{
 		end
 	},
 
+	-- Random event logo
+	Def.Sprite {
+		Texture=logoImage,
+		Name="ITLLogo",
+		InitCommand=function(self)
+			self:zoom(0.2)
+			self:diffusealpha(0.2)
+		end,
+		RPGCommand=function(self)
+			self:visible(false)
+		end
+	},
+	
+	-- RPG logo
+	Def.Sprite {
+		Name="RPGLogo",
+		InitCommand=function(self)
+			self:zoom(0.13)
+			self:diffusealpha(0.25)
+			self:visible(false)
+		end,
+		RPGCommand=function(self)
+			self:Load(rpgLogoImage)
+			self:visible(true)
+		end
+	},
+
 	-- Header Text
 	LoadFont("Wendy/_wendy small").. {
 		Name="Header",
@@ -270,7 +331,7 @@ local af = Def.ActorFrame{
 	},
 
 	-- Main Body Text
-	LoadFont("Common Normal").. {
+	LoadFont(ThemePrefs.Get("ThemeFont") .. " Normal").. {
 		Name="BodyText",
 		Text="",
 		InitCommand=function(self)
@@ -278,6 +339,37 @@ local af = Def.ActorFrame{
 			self:wrapwidthpixels(paneWidth)
 			self:y(-paneHeight/2 + RowHeight * 3/2)
 		end,
+	},
+	
+	-- RPG Daily Badges
+	Def.Sprite {
+		DailyBadgesCommand=function(self)
+			if #rpgDailyImages >= 1 then
+				self:Load(rpgDailyImages[1])
+				self:visible(true)
+				self:zoom(0.5)
+				if chatModule then
+					self:x(-40*(i-1)):y(-110)
+				else
+					self:x(pn == "P1" and 100 or -100):y(-55)
+				end
+			end
+		end
+	},
+	
+	Def.Sprite {
+		DailyBadgesCommand=function(self)
+			if #rpgDailyImages >= 2 then
+				self:Load(rpgDailyImages[2])
+				self:visible(true)
+				self:zoom(0.5)
+				if chatModule then
+					self:x(-40+32*(i-1)):y(-110)
+				else
+					self:x(pn == "P1" and 100 or -100):y(-55+32)
+				end
+			end
+		end
 	},
 }
 

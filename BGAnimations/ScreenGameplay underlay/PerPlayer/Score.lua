@@ -59,6 +59,31 @@ local function MakePercentScore(actual, possible)
     if possible == 0 then
         return 0 -- avoid division by zero
     end
+<<<<<<< HEAD
+
+    if actual == possible then
+        return 1 -- correct for rounding error
+    end
+
+    local percent = actual / possible
+
+    -- Ensure percent is not negative
+    percent = math.max(0.0, percent)
+
+    -- Number of decimal places for percent score
+    local percentTotalDigits = 3 + 2
+    local truncInterval = math.pow(0.1, percentTotalDigits - 1)
+
+    -- Small adjustment to avoid rounding issues
+    percent = percent + 0.000001
+
+    -- Truncate to the desired precision
+    percent = math.floor(percent / truncInterval) * truncInterval
+
+    return percent
+end
+=======
+>>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 
     if actual == possible then
         return 1 -- correct for rounding error
@@ -82,7 +107,7 @@ local function MakePercentScore(actual, possible)
     return percent
 end
 
-return LoadFont("Wendy/_wendy monospace numbers")..{
+return LoadFont(ThemePrefs.Get("ThemeFont") .. " numbers")..{
 	Text="0.00",
 	Name=pn.."Score",
 	InitCommand=function(self)
@@ -119,7 +144,7 @@ return LoadFont("Wendy/_wendy monospace numbers")..{
 			-- if NPSGraphAtTop and Step Statistics and not double,
 			-- move the score down into the stepstats pane under
 			-- the judgment breakdown
-			if mods.DataVisualizations=="Step Statistics" then
+			if mods.DataVisualizations=="Step Statistics" and false then
 				local step_stats = self:GetParent():GetChild("StepStatsPane"..pn)
 
 				-- Step Statistics might be true in the SL table from a previous game session

@@ -21,13 +21,15 @@ return Def.ActorFrame{
 				:zoomto(70, 28)
 			if ThemePrefs.Get("VisualStyle") == "Technique" then
 				self:diffusealpha(0.5)
+			elseif ThemePrefs.Get("VisualStyle") == "Transistor"  then
+				self:diffusealpha(0.7)
 			end
 		end
 	},
 
-	LoadFont("Wendy/_wendy white")..{
+	LoadFont(ThemePrefs.Get("ThemeFont") .. " Bold")..{
 		Text=percent,
 		Name="Percent",
-		InitCommand=function(self) self:horizalign(right):zoom(0.25):xy( 30, -2) end,
+		InitCommand=function(self) self:horizalign(right):zoom(0.406):xy( 30, -2) end,
 	}
 }

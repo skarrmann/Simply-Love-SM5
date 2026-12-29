@@ -16,8 +16,8 @@ end
 
 SL_CustomPrefs.Get = function()
 	 -- emojis are our lingua franca for the 21st century
-	local visualStyleChoices = { "❤", "↖", "🐻", "🦆", "😺", "🎃", "🌈", "⭐", "🤔", "🌀" }
-	local visualStyleValues  = { "Hearts", "Arrows", "Bears", "Ducks", "Cats", "Spooky", "Gay", "Stars", "Thonk", "Technique" }
+	local visualStyleChoices = { "❤", "↖", "🐻", "🦆", "😺", "🎃", "🌈", "⭐", "🤔", "🌀", "🖲" }
+	local visualStyleValues  = { "Hearts", "Arrows", "Bears", "Ducks", "Cats", "Spooky", "Gay", "Stars", "Thonk", "Technique", "Transistor" }
 
 	local year = Year()
 	local month = MonthOfYear()+1
@@ -135,7 +135,7 @@ SL_CustomPrefs.Get = function()
 			Values	= { true, false }
 		},
 		KeyboardFeatures = {
-			Default = false,
+			Default = true,
 			Choices =  { THEME:GetString("ThemePrefs","Yes"), THEME:GetString("ThemePrefs", "No") },
 			Values	= { true, false }
 		},
@@ -247,7 +247,7 @@ SL_CustomPrefs.Get = function()
 		-- Enable/Disable Certain Screens
 		AllowScreenSelectProfile =
 		{
-			Default = false,
+			Default = true,
 			Choices = { THEME:GetString("ThemePrefs","Yes"), THEME:GetString("ThemePrefs", "No") },
 			Values  = { true, false }
 		},
@@ -338,19 +338,19 @@ SL_CustomPrefs.Get = function()
 		},
 		-- - - - - - - - - - - - - - - - - - - -
 		EnableGrooveStats = {
-			Default = false,
+			Default = true,
 			Choices =  { THEME:GetString("ThemePrefs","Yes"), THEME:GetString("ThemePrefs", "No") },
 			Values  = { true, false }
 		},
 
 		AutoDownloadUnlocks = {
-			Default = false,
+			Default = true,
 			Choices =  { THEME:GetString("ThemePrefs","Yes"), THEME:GetString("ThemePrefs", "No") },
 			Values  = { true, false }
 		},
 
 		SeparateUnlocksByPlayer = {
-			Default = false,
+			Default = true,
 			Choices =  { THEME:GetString("ThemePrefs","Yes"), THEME:GetString("ThemePrefs", "No") },
 			Values  = { true, false }
 		},
@@ -364,12 +364,93 @@ SL_CustomPrefs.Get = function()
 			},
 			Values = { "Always", "Sometimes", "Never" }
 		},
+<<<<<<< HEAD
+=======
+    
+		EnableOnlineLobbies = {
+			Default = false,
+			Choices =  { THEME:GetString("ThemePrefs","Yes"), THEME:GetString("ThemePrefs", "No") },
+			Values  = { true, false }
+		},
+>>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 
 		EnableOnlineLobbies = {
 			Default = false,
 			Choices =  { THEME:GetString("ThemePrefs","Yes"), THEME:GetString("ThemePrefs", "No") },
 			Values  = { true, false }
 		},
+<<<<<<< HEAD
+=======
+
+		-- - - - - - - - - - - - - - - - - - - -
+		-- new Zmod stuff
+		-- - - - - - - - - - - - - - - - - - - -
+		EnableBoogieStats = {
+			Default = false,
+			Choices =  { THEME:GetString("ThemePrefs","Yes"), THEME:GetString("ThemePrefs", "No") },
+			Values  = { true, false }
+		},
+		
+		CloseFolderCodes = {
+			Default = "None",
+			Choices = { "None", "Up-Down", "Down-Up", "Select-MenuUp" },
+			Values = { "Off", "CloseFolder1", "CloseFolder2", "CloseFolder3" },
+		},
+
+		ThemeFont = {
+			Default = "Common",
+			Choices = { THEME:GetString("ThemePrefs","Wendy"), THEME:GetString("ThemePrefs", "Mega"), THEME:GetString("ThemePrefs", "Unprofessional") },
+			Values = { "Common", "Mega", "Unprofessional" }
+		},
+		MusicWheelGS =
+		{
+			Default = "Scorebox",
+			Choices = { "Scorebox", "Pane", "Off" }
+		},
+		FolderStats =
+		{
+			Default = true,
+			Choices = { THEME:GetString("ThemePrefs", "Show"), THEME:GetString("ThemePrefs", "Hide") },
+			Values  = { true, false }
+		},
+		ITGDiffColors =
+		{
+			Default = "Simply Love",
+			Choices = { "Simply Love", "ITG", "DDR" }
+		},
+		SongSelectBG =
+		{
+			Default = "Off",
+			Choices = { THEME:GetString("ThemePrefs", "Off"), THEME:GetString("ThemePrefs", "Banner"), THEME:GetString("ThemePrefs", "BG") },
+			Values = { "Off", "Banner", "BG" }
+		},
+		ResultsBG =
+		{
+			Default = false,
+			Choices = { THEME:GetString("ThemePrefs", "On"), THEME:GetString("ThemePrefs", "Off") },
+			Values = { true, false }
+		},
+		OutlineGrade =
+		{
+			Default = false,
+			Choices = { THEME:GetString("ThemePrefs", "On"), THEME:GetString("ThemePrefs", "Off") },
+			Values = { true, false }
+		},
+		GradeCombo =
+		{
+			Default = false,
+			Choices = { THEME:GetString("ThemePrefs", "On"), THEME:GetString("ThemePrefs", "Off") },
+			Values = { true, false }
+		},
+
+		-- Arrow Cloud Options
+		HideGrooveStats =
+		{
+			Default = false,
+			Choices = { THEME:GetString("ThemePrefs", "Yes"), THEME:GetString("ThemePrefs", "No") },
+			Values = { true, false }
+		}
+>>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 	}
 end
 

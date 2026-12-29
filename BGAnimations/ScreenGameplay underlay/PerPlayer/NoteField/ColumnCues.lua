@@ -3,7 +3,7 @@ local pn = ToEnumShortString(player)
 
 local mods = SL[pn].ActiveModifiers
 if SL.Global.GameMode == "Casual" then return end
-if not mods.ColumnCues then return end
+if not mods.ColumnCues and not mods.ColumnCountdown then return end
 
 local columnMapping = GetColumnMapping(player)
 
@@ -36,7 +36,11 @@ local Update = function(self, delta)
 	local topScreen = SCREENMAN:GetTopScreen()
 	if topScreen and topScreen.IsPaused and topScreen:IsPaused() then return end
 
+<<<<<<< HEAD
 	if curIndex <= #columnCues then
+=======
+	if columnCues ~= nil and curIndex <= #columnCues then
+>>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 		local curTime = playerState:GetSongPosition():GetMusicSecondsVisible()
 		local columnCue = columnCues[curIndex]
 		local startTime = columnCue.startTime
@@ -97,6 +101,11 @@ local af = Def.ActorFrame{
 			steps = GAMESTATE:GetCurrentSteps(player)
 		end
 
+<<<<<<< HEAD
+=======
+		-- Ensure that SL[pn].Streams.ColumnCues is populated. This will skip
+		-- parsing if SL[pn].Streams is already up to date.
+>>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 		ParseColumnCues(steps, pn)
 
 		playerState = GAMESTATE:GetPlayerState(player)
@@ -162,6 +171,9 @@ for columnIndex=1,numColumns do
 					:vertalign(top)
 					:setsize(width/numColumns, _screen.h - yOffset)
 					:fadebottom(0.333)
+				
+				local spacing = mods.Spacing:gsub("%%","")/100
+				self:addx((columnIndex - (numColumns/2 + 0.5))*2 * (width/numColumns) * spacing)
 
 				if IsReversedColumn(player, columnIndex) then
 					self:rotationz(180)
@@ -178,7 +190,7 @@ for columnIndex=1,numColumns do
 					:accelerate(fadeTime)
 					:diffuse(0,0,0,0)
 
-				if flashDuration >= 5 then
+				if flashDuration >= 5 and mods.ColumnCountdown then
 					breakTime = flashDuration
 					if text ~= nil then
 						text:stoptweening()

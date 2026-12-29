@@ -4,6 +4,13 @@ if SL.Global.GameMode == "Casual" then return end
 local player = ...
 local mods = SL[ToEnumShortString(player)].ActiveModifiers
 local columns = {}
+<<<<<<< HEAD
+=======
+
+local metrics = SL.Metrics[SL.Global.GameMode]
+-- a flag to determine if we are using a GameMode that utilizes FA+ timing windows
+local FAplus = (metrics.PercentScoreWeightW1 == metrics.PercentScoreWeightW2)
+>>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 
 local NumColumns = GAMESTATE:GetCurrentStyle():ColumnsPerPlayer()
 local IsReversedColumn = function(player, columnIndex)
@@ -105,6 +112,7 @@ local FlashColumn=function(self, params)
 	for _, col_idx in ipairs(cols_to_flash) do
 		if (tns == "Miss" or tns == "MissedHold") and mods.FlashMiss then
 			columns[col_idx]:playcommand("Flash", {tns=tns})
+<<<<<<< HEAD
 		elseif tns == "W5" and mods.FlashWayOff then
 			columns[col_idx]:playcommand("Flash", {tns=tns})
 		elseif tns == "W4" and mods.FlashDecent then
@@ -114,6 +122,17 @@ local FlashColumn=function(self, params)
 		elseif tns == "W2" and mods.FlashExcellent then
 			columns[col_idx]:playcommand("Flash", {tns=tns})
 		elseif tns == "W1" and mods.FlashFantastic then
+=======
+		elseif not FAplus and tns == "W5" and mods.FlashWayOff then
+			columns[col_idx]:playcommand("Flash", {tns=tns})
+		elseif (FAplus and tns == "W5" and mods.FlashDecent) or (not FAplus and tns == "W4" and mods.FlashDecent) then
+			columns[col_idx]:playcommand("Flash", {tns=tns})
+		elseif (FAplus and tns == "W4" and mods.FlashGreat) or (not FAplus and tns == "W3" and mods.FlashGreat) then
+			columns[col_idx]:playcommand("Flash", {tns=tns})
+		elseif (FAplus and tns == "W3" and mods.FlashExcellent) or (not FAplus and tns == "W2" and mods.FlashExcellent) then
+			columns[col_idx]:playcommand("Flash", {tns=tns})
+		elseif (FAplus and tns == "W2" and mods.FlashFantastic) or (tns == "W1" and mods.FlashFantastic) then
+>>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 			columns[col_idx]:playcommand("Flash", {tns=tns})
 		end
 	end
@@ -173,7 +192,11 @@ for ColumnIndex=1,NumColumns do
 			elseif params.tns == "W1" then
 				self:diffuse(0.13, 0.80, 0.91, 0.66)
 			end
+<<<<<<< HEAD
 			
+=======
+
+>>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 			if params.tns == "Miss" or params.tns == "MissedHold" then
 				self:accelerate(0.165):diffuse(0,0,0,0)
 			else
@@ -183,4 +206,8 @@ for ColumnIndex=1,NumColumns do
 	}
 end
 
+<<<<<<< HEAD
 return af
+=======
+return af
+>>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9

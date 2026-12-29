@@ -30,15 +30,17 @@ return Def.ActorFrame{
 			end
 			if ThemePrefs.Get("VisualStyle") == "Technique" then
 				self:diffusealpha(0.5)
+			elseif ThemePrefs.Get("VisualStyle") == "Transistor"  then
+				self:diffusealpha(0.7)
 			end
 		end
 	},
 
-	LoadFont("Wendy/_wendy white")..{
+	LoadFont(ThemePrefs.Get("ThemeFont") .. " Bold")..{
 		Name="Percent",
 		Text=percent,
 		InitCommand=function(self)
-			self:horizalign(right):zoom(0.585)
+			self:horizalign(right):zoom(0.95)
 			self:x( (controller == PLAYER_1 and 1.5 or 141))
 		end
 	}

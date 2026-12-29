@@ -15,6 +15,14 @@ local RestartHandler = function(event)
 			if holdingCtrl then
 				SM("Entering Practice Mode")
 				SCREENMAN:GetTopScreen():SetNextScreenName("ScreenPractice"):StartTransitioningScreen("SM_GoToNextScreen")
+<<<<<<< HEAD
+=======
+			end
+		elseif event.DeviceInput.button == "DeviceButton_p" then
+			if holdingCtrl then
+				SM("Entering Practice Mode")
+				SCREENMAN:GetTopScreen():SetNextScreenName("ScreenPractice"):StartTransitioningScreen("SM_GoToNextScreen")
+>>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 			end
 		end
 	elseif event.type == "InputEventType_Release" then

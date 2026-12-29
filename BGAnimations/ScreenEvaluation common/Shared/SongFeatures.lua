@@ -10,12 +10,14 @@ return Def.ActorFrame{
 			self:diffuse( color("#1E282F") ):setsize(418,16):zoom(0.7)
 			if ThemePrefs.Get("VisualStyle") == "Technique" then
 				self:diffusealpha(0.5)
+			elseif ThemePrefs.Get("VisualStyle") == "Transistor"  then
+				self:diffusealpha(0.7)
 			end
 		end,
 	},
 
 	-- text for BPM (and maybe music rate if ~= 1.0)
-	LoadFont("Common Normal")..{
+	LoadFont(ThemePrefs.Get("ThemeFont") .. " Normal")..{
 		InitCommand=function(self) self:zoom(0.6):maxwidth(418/0.875) end,
 		OnCommand=function(self)
 			-- FIXME: the current layout of ScreenEvaluation doesn't accommodate split BPMs
@@ -33,7 +35,7 @@ return Def.ActorFrame{
 	},
 
 	-- text for Song Length
-	LoadFont("Common Normal")..{
+	LoadFont(ThemePrefs.Get("ThemeFont") .. " Normal")..{
 		InitCommand=function(self) self:zoom(0.6):maxwidth(418/0.875):x(145):horizalign("right") end,
 		OnCommand=function(self)
 			local seconds = nil
@@ -43,7 +45,7 @@ return Def.ActorFrame{
 					seconds = TrailUtil.GetTotalSeconds(trail)
 				end
 			else
-				seconds = GAMESTATE:GetCurrentSong():MusicLengthSeconds()
+				seconds = GAMESTATE:GetCurrentSong():GetLastSecond()
 			end
 
 			if seconds then
@@ -63,7 +65,7 @@ return Def.ActorFrame{
 	},
 
 	-- text for Artist
-	LoadFont("Common Normal")..{
+	LoadFont(ThemePrefs.Get("ThemeFont") .. " Normal")..{
 		InitCommand=function(self)
 			self:zoom(0.6):maxwidth(418/2.3):x(-145):horizalign("left")
 			if SL.Global.ActiveModifiers.MusicRate ~= 1 then

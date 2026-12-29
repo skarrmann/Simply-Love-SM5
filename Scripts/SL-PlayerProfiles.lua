@@ -16,11 +16,13 @@ local permitted_profile_settings = {
 	SpeedModType     = "string",
 	SpeedMod         = "number",
 	Mini             = "string",
+	Spacing          = "string",
 	NoteSkin         = "string",
 	JudgmentGraphic  = "string",
 	ComboFont        = "string",
+	HeldGraphic      = "string",
 	HoldJudgment     = "string",
-	BackgroundFilter = "string",
+	BackgroundFilter = "number",
 	NoteFieldOffsetX = "number",
 	NoteFieldOffsetY = "number",
 	VisualDelay      = "string",
@@ -39,13 +41,25 @@ local permitted_profile_settings = {
 
 	LifeMeterType        = "string",
 	DataVisualizations   = "string",
-	TargetScore          = "number",
+	StepStatsExtra       = "string",
+	TargetScore          = "string",
+	TargetScoreNumber    = "number",
 	ActionOnMissedTarget = "string",
 
 	MeasureCounter       = "string",
 	MeasureCounterLeft   = "boolean",
 	MeasureCounterUp     = "boolean",
-	HideLookahead        = "boolean",
+	MeasureCounterVert   = "boolean",
+	BrokenRun            = "boolean",
+	RunTimer             = "boolean",
+	MeasureCounterLookahead = "number",
+	
+	RainbowMax           = "boolean",
+	ResponsiveColors     = "boolean",
+	ShowLifePercent      = "boolean",
+	
+	MiniIndicator		 = "string",
+	MiniIndicatorColor	 = "string",
 
 	MeasureLines         = "string",
 
@@ -57,24 +71,75 @@ local permitted_profile_settings = {
 	FlashFantastic       = "boolean",
 	SubtractiveScoring   = "boolean",
 	Pacemaker            = "boolean",
+	TrackEarlyJudgments  = "boolean",
+	TrackRecalc          = "boolean",
 	NPSGraphAtTop        = "boolean",
 	JudgmentTilt         = "boolean",
 	TiltMultiplier       = "number",
 	ColumnCues           = "boolean",
-	DisplayScorebox      = "boolean",
+	ColumnCountdown      = "boolean",
+	TrackFoot            = "boolean",
+	ScaleGraph           = "boolean",
 
-	ErrorBar             = "string",
+	-- Error Bar Options --
+	Colorful             = "boolean",
+	Monochrome           = "boolean", 
+	Text                 = "boolean", 
+	Highlight            = "boolean",
+	Average              = "boolean",
+	--
 	ErrorBarUp           = "boolean",
 	ErrorBarMultiTick    = "boolean",
 	ErrorBarTrim         = "string",
 
 	ShowFaPlusWindow     = "boolean",
 	ShowExScore          = "boolean",
+	ShowHardEXScore      = "boolean",
 	ShowFaPlusPane       = "boolean",
+	SmallerWhite     = "boolean",
 
 	HideEarlyDecentWayOffJudgments = "boolean",
 	HideEarlyDecentWayOffFlash     = "boolean",
+	ShowEarlyDecentWayOffColumn    = "boolean",
+	
+	PackBanner           = "boolean",
+	StepInfo             = "boolean",
+	DisplayScorebox      = "boolean",
+	
+	SBITGScore           = "boolean",
+	SBExScore            = "boolean",
+	SBEvents             = "boolean",
+	
+	FlashMiss            = "boolean",
+	FlashWayOff          = "boolean",
+	FlashDecent          = "boolean",
+	FlashGreat           = "boolean",
+	FlashExcellent       = "boolean",
+	FlashFantastic       = "boolean",
+	
+	TiltMultiplier       = "number",
+	
+	ComboColors			 = "string",
+	ComboMode			 = "string",
+	TimerMode            = "string",
+	JudgmentAnimation    = "string",
+	RailBalance          = "string",
+	
+	JudgmentBack         = "boolean",
+	ErrorMSDisplay       = "boolean",
+	GhostFault           = "boolean",
+	SplitWhites          = "boolean",
+	BreakUI              = "boolean",
 
+	GrowCombo			 = "boolean",
+	SpinCombo			 = "boolean",
+	WildCombo			 = "boolean",
+	RainbowComboOptions	 = "string",
+	TiltOptions			 = "string",
+	Waterfall			 = "boolean",
+	FadeFantastic		 = "boolean",
+	NoBar				 = "boolean",
+	
 	----------------------------------
 	-- Profile Settings without OptionRows
 	-- these settings are saved per-profile, but are transparently managed by the theme
@@ -125,6 +190,10 @@ LoadProfileCustom = function(profile, dir)
 
 		SL[pn]:initialize()
 		ParseGrooveStatsIni(player)
+		-- Load ArrowCloud API key (mirrors GrooveStats ini pattern)
+		if player then
+			ParseArrowCloudIni(player)
+		end
 		ReadItlFile(player)
 
 		SL[pn].Stages = stages
@@ -165,7 +234,11 @@ LoadProfileCustom = function(profile, dir)
 					-- use the PlayerOptions interface to set FailSetting() using the default FailType setting from
 					-- the operator menu's Advanced Options
 					GAMESTATE:GetPlayerState(player):GetPlayerOptions("ModsLevel_Preferred"):FailSetting( GetDefaultFailType() )
+<<<<<<< HEAD
 					
+=======
+
+>>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 					-- Finally extract out the PlayerOptionsString by the fetching it from the engine
 					-- Update the SL table so that this PlayerOptionsString value is easily accessible throughout the theme
 					SL[pn].PlayerOptionsString = GAMESTATE:GetPlayerState(player):GetPlayerOptionsString("ModsLevel_Preferred")
@@ -199,6 +272,7 @@ SaveProfileCustom = function(profile, dir)
 			IniFile.WriteFile( path, {[theme_name]=output} )
 
 			WriteGrooveStatsIni(player)
+			WriteArrowCloudIni(player)
 			-- Write to the ITL file if we need to.
 			-- This is relevant for memory cards.
 			WriteItlFile(player)
@@ -268,4 +342,70 @@ GetPlayerAvatarPath = function(player)
 	local name = PROFILEMAN:GetProfile(player):GetDisplayName()
 
 	return GetAvatarPath(dir, name)
+end
+
+-- -----------------------------------------------------------------------
+-- ArrowCloud ApiKey handling (mirrors GrooveStats ini logic, minimal validation)
+
+ParseArrowCloudIni = function(player)
+	if not player then return end
+
+	local profile_slot = {
+		[PLAYER_1] = "ProfileSlot_Player1",
+		[PLAYER_2] = "ProfileSlot_Player2"
+	}
+	if not profile_slot[player] then return "" end
+
+	local dir = PROFILEMAN:GetProfileDir(profile_slot[player])
+	local pn = ToEnumShortString(player)
+	if not dir or #dir == 0 then return "" end
+
+	local path = dir .. "ArrowCloud.ini"
+
+	if not FILEMAN:DoesFileExist(path) then
+		IniFile.WriteFile(path, {
+			["ArrowCloud"]={
+				["ApiKey"]="",
+				["AllowAutoplay"]="0"
+			}
+		})
+	else
+		local contents = IniFile.ReadFile(path)
+		local section = contents["ArrowCloud"] or {}
+		-- ApiKey
+		SL[pn].ArrowCloudApiKey = section["ApiKey"] or ""
+		-- Preserve/parse AllowAutoplay (default 0). Expose on SL for potential UI/debug.
+		SL[pn].ArrowCloudAllowAutoplay = (section["AllowAutoplay"] == "1")
+		-- Ensure keys exist when writing back (preserve any other unknown keys)
+		section["ApiKey"] = SL[pn].ArrowCloudApiKey
+		if section["AllowAutoplay"] == nil then section["AllowAutoplay"] = "0" end
+		contents["ArrowCloud"] = section
+		IniFile.WriteFile(path, contents)
+	end
+end
+
+WriteArrowCloudIni = function(player)
+	if not player then return end
+	local profile_slot = {
+		[PLAYER_1] = "ProfileSlot_Player1",
+		[PLAYER_2] = "ProfileSlot_Player2"
+	}
+	if not profile_slot[player] then return "" end
+	local dir = PROFILEMAN:GetProfileDir(profile_slot[player])
+	local pn = ToEnumShortString(player)
+	if not dir or #dir == 0 then return "" end
+	local path = dir .. "ArrowCloud.ini"
+	local contents = {}
+	if FILEMAN:DoesFileExist(path) then
+		contents = IniFile.ReadFile(path) or {}
+	end
+	contents["ArrowCloud"] = contents["ArrowCloud"] or {}
+	contents["ArrowCloud"]["ApiKey"] = SL[pn].ArrowCloudApiKey
+	-- If theme code toggled the test flag in memory, persist it; otherwise preserve existing.
+	if SL[pn].ArrowCloudAllowAutoplay ~= nil then
+		contents["ArrowCloud"]["AllowAutoplay"] = SL[pn].ArrowCloudAllowAutoplay and "1" or "0"
+	elseif contents["ArrowCloud"]["AllowAutoplay"] == nil then
+		contents["ArrowCloud"]["AllowAutoplay"] = "0"
+	end
+	IniFile.WriteFile(path, contents)
 end

@@ -7,12 +7,18 @@ local PlayerDefaults = {
 				SpeedModType = "M",
 				SpeedMod = 250,
 				JudgmentGraphic = "Love 2x6 (doubleres).png",
+				HeldGraphic = "None",
 				ComboFont = "Wendy",
 				HoldJudgment = "Love 1x2 (doubleres).png",
 				NoteSkin = nil,
 				NoteSkinVariant = nil,
 				Mini = "0%",
+<<<<<<< HEAD
 				BackgroundFilter = "Darker",
+=======
+				Spacing = "0%",
+				BackgroundFilter = 0,
+>>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 				VisualDelay = "0ms",
 
 				HideTargets = false,
@@ -36,7 +42,13 @@ local PlayerDefaults = {
 				HideLookahead = false,
 				MeasureLines = "Off",
 				DataVisualizations = "Step Statistics",
+<<<<<<< HEAD
 				TargetScore = 11,
+=======
+				StepStatsExtra = "None",
+				TargetScore = "Personal best",
+				TargetScoreNumber = 100,
+>>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 				ActionOnMissedTarget = "Nothing",
 				Pacemaker = false,
 				LifeMeterType = "Standard",
@@ -44,6 +56,11 @@ local PlayerDefaults = {
 				JudgmentTilt = false,
 				TiltMultiplier = 1,
 				ColumnCues = true,
+<<<<<<< HEAD
+=======
+				ColumnCountdown = false,
+				ShowHeldMiss = false,
+>>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 				DisplayScorebox = true,
 
 				ErrorBar = "None",
@@ -53,13 +70,39 @@ local PlayerDefaults = {
 
 				HideEarlyDecentWayOffJudgments = false,
 				HideEarlyDecentWayOffFlash = false,
+				ShowEarlyDecentWayOffColumn = false,
 
 				-- While SL no longer supports disabling individual timing windows
 				-- in ITG mode, Casual mode still does so we still track it here.
 				TimingWindows = {true, true, true, true, true},
 				ShowFaPlusWindow = false,
 				ShowExScore = false,
+				ShowHardEXScore = false,
 				ShowFaPlusPane = true,
+				
+				RainbowMax = false,
+				ResponsiveColors = false,
+				ShowLifePercent = false,
+				
+				PackBanner = false,
+				StepInfo = false,
+				SBITGScore = true,
+				SBExScore = true,
+				SBEvents = true,
+				
+				FlashMiss = true,
+				FlashWayOff = false,
+				FlashDecent = false,
+				FlashGreat = false,
+				FlashExcellent = false,
+				FlashFantastic = false,
+				
+				TiltMultiplier = 1,
+				ComboColors = "Glow",
+				ComboMode = "FullCombo",
+				TimerMode = "Time",
+				JudgmentAnimation = "Default",
+				RailBalance = "No",
 
 				NoteFieldOffsetX = 0,
 				NoteFieldOffsetY = 0,
@@ -116,6 +159,8 @@ local PlayerDefaults = {
 			self.GrooveStatsUsername = ""
 			-- Whether or not the player is playing on pad.
 			self.IsPadPlayer = false
+			-- ArrowCloud API key (loaded from ArrowCloud.ini per profile)
+			self.ArrowCloudApiKey = ""
 			self.Favorites = {}
 		end
 	}
@@ -132,6 +177,7 @@ local GlobalDefaults = {
 			}
 			self.Stages = {
 				PlayedThisGame = 0,
+				Restarts = 0,
 				Remaining = PREFSMAN:GetPreference("SongsPerPlay"),
 				Stats = {}
 			}
@@ -140,6 +186,10 @@ local GlobalDefaults = {
 				PlayerOptions  = Branch.GameplayScreen(),
 				PlayerOptions2 = Branch.GameplayScreen(),
 				PlayerOptions3 = Branch.GameplayScreen(),
+<<<<<<< HEAD
+=======
+				PlayerOptions4 = Branch.GameplayScreen(),
+>>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 			}
 			self.ContinuesRemaining = ThemePrefs.Get("NumberOfContinuesAllowed") or 0
 			self.GameMode = ThemePrefs.Get("DefaultGameMode") or "ITG"
@@ -179,8 +229,13 @@ local GlobalDefaults = {
 	}
 }
 
--- "SL" is a general-purpose table that can be accessed from anywhere
--- within the theme and stores info that needs to be passed between screens
+-- Preserve any previously-defined extension tables (like ArrowCloud) that may
+-- have been initialized in helper scripts loaded earlier. Previously we
+-- overwrote SL entirely here which discarded SL.ArrowCloud, causing later
+-- checks like (SL.ArrowCloud and SL.ArrowCloud.Enabled) to evaluate false.
+-- Capture a reference before reassigning SL, then restore it below.
+local _ArrowCloud = SL and SL.ArrowCloud
+
 SL = {
 	P1 = setmetatable( {}, PlayerDefaults),
 	P2 = setmetatable( {}, PlayerDefaults),
@@ -201,6 +256,23 @@ SL = {
 		"#FFFF00",
 		"#FFBE00",
 		"#FF7D00",
+	},
+	-- Colors used by ITG for difficulties
+	ITGDiffColors = {
+		"#a355b8", --beginner
+		"#1ec51d", --easy
+		"#d6db41", --medium
+		"#ba3049",
+		"#2691c5",
+		"#F7F7F7", --edit
+	},
+	DDRDiffColors = {
+		"#2dccef", --beginner
+		"#eaa910", --basic
+		"#ff344d", --difficult
+		"#30d81e", --expert
+		"#e900ff", --challenge
+		"#F7F7F7", --edit
 	},
 	-- These are the original SL colors. They're used for decorative (non-text) elements, like the background hearts:
 	DecorativeColors = {
@@ -241,7 +313,8 @@ SL = {
 			color("#e29c18"),	-- gold
 			color("#66c955"),	-- green
 			color("#b45cff"),	-- purple (greatly lightened)
-			color("#ff3030")	-- red (slightly lightened)
+			color("#ff3030"),	-- red (slightly lightened)
+      color("#ff00cc")	-- pink (hard ex)
 		},
 	},
 	Preferences = {
@@ -448,6 +521,18 @@ SL = {
 		Held=1,
 		HitMine=-1
 	},
+	HardExWeights = {
+		W010=3.5,
+		W110=3,
+		W2=1,
+		W3=0,
+		W4=0,
+		W5=0,
+		Miss=0,
+		LetGo=0,
+		Held=1,
+		HitMine=-1
+	},
 	-- Fields used to determine whether or not we can connect to the
 	-- GrooveStats services.
 	GrooveStats = {
@@ -504,6 +589,20 @@ SL = {
 	ITGmaniaLatestVersion = nil,
 	SimplyLoveLatestVersion = nil,
 }
+
+-- Restore preserved ArrowCloud config (if any) or ensure a default table.
+if _ArrowCloud then
+	SL.ArrowCloud = _ArrowCloud
+elseif not SL.ArrowCloud then
+	SL.ArrowCloud = {
+		Enabled = true,
+		BaseURL = "https://api.arrowcloud.dance",
+		RequestTimeout = 5,
+		LogPath = THEME:GetCurrentThemeDirectory() .. "Other/ArrowCloud_Responses.ndjson"
+	}
+end
+
+-- (debug removed) 
 
 
 -- Initialize preferences by calling this method.  We typically do
