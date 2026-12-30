@@ -257,31 +257,6 @@ local GetRpgPaneFunctions = function(eventAf, rpgData, player)
           table.insert(allRewards[reward["type"]], reward["description"])
         end
 
-<<<<<<< HEAD
-				table.insert(quests, table.concat(questStrings, "\n"))
-			end
-		end
-	end
-	
-	-- Also pass the response data to the progress box.
-	local progressBox = SCREENMAN:GetTopScreen()
-			:GetChild("Overlay")
-			:GetChild("ScreenEval Common")
-			:GetChild(pn.."_AF_Upper")
-			:GetChild("EventProgress"..pn)
-	if progressBox ~= nil then
-		progressBox:playcommand("SetData",{
-			rpgData = {
-				["name"] = rpgData["name"],
-				["score"] = score,
-				["scoreDelta"] = scoreDelta,
-				["rate"] = rate,
-				["rateDelta"] = rateDelta,
-				["statImprovements"] = progress and progress["statImprovements"] or nil,
-			},
-		})
-	end
-=======
         for rewardType, rewardDescriptions in pairs(allRewards) do
           table.insert(questStrings, string.format(
             "%s" ..
@@ -290,7 +265,6 @@ local GetRpgPaneFunctions = function(eventAf, rpgData, player)
             table.concat(rewardDescriptions, "\n")
           ))
         end
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 
         table.insert(quests, table.concat(questStrings, "\n"))
       end
@@ -317,14 +291,6 @@ local GetRpgPaneFunctions = function(eventAf, rpgData, player)
     })
   end
 
-<<<<<<< HEAD
-	for text in ivalues(paneTexts) do
-		table.insert(paneFunctions, function(eventAf)
-			SetRpgStyle(eventAf)
-			eventAf:GetChild("Header"):settext(rpgData["name"]:gsub("SRPG", "Stamina RPG")..(isDoubles and "  Doubles" or ""))
-			eventAf:GetChild("Leaderboard"):visible(false)
-			local bodyText = eventAf:GetChild("BodyText")
-=======
   table.insert(paneTexts, string.format(
     "Skill Improvements\n\n" ..
     "%.2f%% (%+.2f%%) at\n" ..
@@ -336,7 +302,6 @@ local GetRpgPaneFunctions = function(eventAf, rpgData, player)
     #statImprovements == 0 and "" or table.concat(statImprovements, "\n") .. "\n\n",
     #skillImprovements == 0 and "" or table.concat(skillImprovements, "\n") .. "\n\n"
   ))
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 
   for quest in ivalues(quests) do
     table.insert(paneTexts, quest)
@@ -403,20 +368,10 @@ local GetRpgPaneFunctions = function(eventAf, rpgData, player)
         -- Extract the actual numeric text.
         local substring = string.sub(text, i, j)
 
-<<<<<<< HEAD
-	table.insert(paneFunctions, function(eventAf)
-		SetRpgStyle(eventAf)
-		eventAf:GetChild("Header"):settext(rpgData["name"]:gsub("SRPG", "Stamina RPG")..(isDoubles and "  Doubles" or ""))
-		SetLeaderboardData(eventAf, rpgData["rpgLeaderboard"], "rpg")
-		eventAf:GetChild("Leaderboard"):visible(true)
-		eventAf:GetChild("BodyText"):visible(false)
-	end)
-=======
         bodyText:AddAttribute(i - 1, {
           Length = #substring,
           Diffuse = Color.Green
         })
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 
         offset = j + 1
       end
@@ -585,16 +540,6 @@ local GetItlPaneFunctions = function(eventAf, itlData, player)
           achievement["title"]
         ))
 
-<<<<<<< HEAD
-				for reward in ivalues(achievement["rewards"]) do
-					local tier = reward["tier"]
-					if tostring(tier) ~= "0" then
-						table.insert(achievementStrings, string.format(
-							"Tier %s",
-							tier
-						))
-					end
-=======
         for reward in ivalues(achievement["rewards"]) do
           local tier = reward["tier"]
           if tostring(tier) ~= "0" then
@@ -603,7 +548,6 @@ local GetItlPaneFunctions = function(eventAf, itlData, player)
               tier
             ))
           end
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 
           for requirement in ivalues(reward["requirements"]) do
             table.insert(achievementStrings, string.format(
@@ -612,16 +556,6 @@ local GetItlPaneFunctions = function(eventAf, itlData, player)
             ))
           end
 
-<<<<<<< HEAD
-					if reward["titleUnlocked"] and #reward["titleUnlocked"] > 0 then
-						table.insert(achievementStrings, string.format(
-							"Unlocked the \"%s\" Title!",
-							reward["titleUnlocked"]
-						))
-					end
-					table.insert(achievementStrings, "")
-				end
-=======
           if reward["titleUnlocked"] and #reward["titleUnlocked"] > 0 then
             table.insert(achievementStrings, string.format(
               "Unlocked the \"%s\" Title!",
@@ -630,7 +564,6 @@ local GetItlPaneFunctions = function(eventAf, itlData, player)
           end
           table.insert(achievementStrings, "")
         end
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 
         table.insert(achievements, table.concat(achievementStrings, "\n"))
       end
@@ -907,17 +840,6 @@ for player in ivalues(PlayerNumber) do
             MESSAGEMAN:Broadcast("Code", { Name = "Screenshot", PlayerNumber = player })
           end
 
-<<<<<<< HEAD
-		-- Main Black cement background
-		Def.Sprite {
-			Name="BackgroundImage",
-			Texture=THEME:GetPathG("", "_VisualStyles/SRPG10/Overlay-BG.png"),
-			InitCommand=function(self)
-				-- self:CropTo(paneWidth, paneHeight)
-				self:zoomto(paneWidth, paneHeight)
-			end
-		},
-=======
           if event.GameButton == "MenuLeft" or event.GameButton == "MenuRight" then
             self.PaneFunctions[self.PaneIndex](self)
           end
@@ -931,7 +853,6 @@ for player in ivalues(PlayerNumber) do
         self:zoomto(paneWidth + borderWidth, paneHeight + borderWidth + 1)
       end
     },
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 
     -- Main Black cement background
     Def.Sprite {

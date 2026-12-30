@@ -558,13 +558,8 @@ local af = Def.ActorFrame {
 
 				self:GetParent():GetChild("P1SubmitText"):settext(THEME:GetString("GrooveStats", "Submitting"))
 				self:GetParent():GetChild("P2SubmitText"):settext(THEME:GetString("GrooveStats", "Submitting"))
-<<<<<<< HEAD
-					
-				self:playcommand("MakeGrooveStatsRequest", {
-=======
 
 				self.pendingGrooveStatsRequest = {
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 					endpoint="?action=scoreSubmit&"..NETWORK:EncodeQueryParameters(query),
 					method="POST",
 					headers=headers,
@@ -572,9 +567,6 @@ local af = Def.ActorFrame {
 					timeout=30,
 					callback=AutoSubmitRequestProcessor,
 					args=SCREENMAN:GetTopScreen():GetChild("Overlay"):GetChild("ScreenEval Common"),
-<<<<<<< HEAD
-				})
-=======
 				}
 				-- The engine appears to only actually dispatch one HTTP request at a time,
 				-- so whichever request we hand off first monopolizes that slot. GrooveStats
@@ -589,7 +581,6 @@ local af = Def.ActorFrame {
 			if self.pendingGrooveStatsRequest then
 				self:playcommand("MakeGrooveStatsRequest", self.pendingGrooveStatsRequest)
 				self.pendingGrooveStatsRequest = nil
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 			end
 		end
 	}

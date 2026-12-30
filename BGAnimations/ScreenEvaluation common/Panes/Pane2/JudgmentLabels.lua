@@ -138,34 +138,6 @@ for index, label in ipairs(RadarCategories) do
 			text = "EX"
 		end
 
-<<<<<<< HEAD
-		if (styletype == "TwoPlayersSharedSides") then
-			t[#t+1] = LoadFont("Wendy/_wendy small")..{
-				Text=controller == PLAYER_1 and "P1" or "P2",
-				InitCommand=function(self) self:zoom(0.5):horizalign(right) end,
-				BeginCommand=function(self)
-					self:x( (controller == PLAYER_1 and -160) or 90 )
-					self:y(38)
-					self:diffuse( controller == PLAYER_1 and Color.Blue or Color.Red )
-				end
-			}
-		else
-			t[#t+1] = LoadFont("Wendy/_wendy small")..{
-				Text=text,
-				InitCommand=function(self) self:zoom(0.5):horizalign(right) end,
-				BeginCommand=function(self)
-					self:x( (controller == PLAYER_1 and -160) or 82 )
-					self:y(38)
-
-					if SL[pn].ActiveModifiers.ShowExScore then
-						self:diffuse(Color.White)
-					else
-						self:diffuse( SL.JudgmentColors[SL.Global.GameMode][1] )
-					end
-				end
-			}
-		end
-=======
 
 		t[#t+1] = LoadFont(ThemePrefs.Get("ThemeFont") == "Common" and "Wendy/_wendy small"
 							or ThemePrefs.Get("ThemeFont") == "Mega" and "Mega/_mega font"
@@ -201,7 +173,6 @@ for index, label in ipairs(RadarCategories) do
 				self:sleep(2):queuecommand("Marquee")
       end
 		}
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 	end
 
 	local performance = stats:GetRadarActual():GetValue( "RadarCategory_"..firstToUpper(EnglishRadarCategories[label]) )

@@ -185,8 +185,6 @@ local ChangeVariant = function(pn, direction)
 	SL[pn].ActiveModifiers.NoteSkinVariant = variants[new_index]
 end
 
-<<<<<<< HEAD
-=======
 local CalculatePerspectiveSpeed = function(player)
 	player   = player or GAMESTATE:GetMasterPlayerNumber()
 	local pn = ToEnumShortString(player)
@@ -271,7 +269,6 @@ local ChangeVariant = function(pn, direction)
 	SL[pn].ActiveModifiers.NoteSkinVariant = variants[new_index]
 end
 
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 
 ------------------------------------------------------------
 
@@ -481,11 +478,8 @@ for player in ivalues(GAMESTATE:GetHumanPlayers()) do
 			if row_index == FindOptionRowIndex(topscreen, "SpeedMod") then
 				ChangeSpeedMod( pn, -1 )
 				self:queuecommand("Set"..original_pn)
-<<<<<<< HEAD
-=======
 			elseif row_index == FindOptionRowIndex(topscreen, "Mini") or row_index == FindOptionRowIndex(topscreen, "Perspective") then
 				self:queuecommand("Set"..original_pn)
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 			end
 			if row_index == FindOptionRowIndex(topscreen, "NoteSkinVariant") then
 				ChangeVariant( original_pn, -1 )
@@ -494,8 +488,6 @@ for player in ivalues(GAMESTATE:GetHumanPlayers()) do
 			if row_index == FindOptionRowIndex(topscreen, "NoteSkin") then
 				ChangeVariant( original_pn, 0 )
 				self:queuecommand("Set"..original_pn.."Variant")
-<<<<<<< HEAD
-=======
 			end
 			if row_index == FindOptionRowIndex(topscreen, "NoteSkinVariant") then
 				ChangeVariant( pn, -1 )
@@ -504,7 +496,6 @@ for player in ivalues(GAMESTATE:GetHumanPlayers()) do
 			if row_index == FindOptionRowIndex(topscreen, "NoteSkin") then
 				ChangeVariant( pn, 0 )
 				self:queuecommand("Set"..pn.."Variant")
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 			end
 		end,
 		["MenuRight" .. pn .. "MessageCommand"]=function(self)
@@ -518,11 +509,8 @@ for player in ivalues(GAMESTATE:GetHumanPlayers()) do
 			if row_index == FindOptionRowIndex(topscreen, "SpeedMod") then
 				ChangeSpeedMod( pn, 1 )
 				self:queuecommand("Set"..original_pn)
-<<<<<<< HEAD
-=======
 			elseif row_index == FindOptionRowIndex(topscreen, "Mini") or row_index == FindOptionRowIndex(topscreen, "Perspective") then
 				self:queuecommand("Set"..original_pn)
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 			end
 			if row_index == FindOptionRowIndex(topscreen, "NoteSkinVariant") then
 				ChangeVariant( original_pn, 1 )
@@ -530,8 +518,6 @@ for player in ivalues(GAMESTATE:GetHumanPlayers()) do
 			elseif row_index == FindOptionRowIndex(topscreen, "NoteSkin") then
 				ChangeVariant( original_pn, 0 )
 				self:queuecommand("Set"..original_pn.."Variant")
-<<<<<<< HEAD
-=======
 			end
 			if row_index == FindOptionRowIndex(topscreen, "NoteSkinVariant") then
 				ChangeVariant( pn, 1 )
@@ -539,7 +525,6 @@ for player in ivalues(GAMESTATE:GetHumanPlayers()) do
 			elseif row_index == FindOptionRowIndex(topscreen, "NoteSkin") then
 				ChangeVariant( pn, 0 )
 				self:queuecommand("Set"..pn.."Variant")
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 			end
 		end
 	}

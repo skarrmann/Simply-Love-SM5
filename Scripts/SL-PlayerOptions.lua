@@ -631,11 +631,7 @@ local Overrides = {
 		SelectType = "SelectMultiple",
 		Values = function()
 			-- GameplayExtras will be presented as a single OptionRow when WideScreen
-<<<<<<< HEAD
-			local vals = { "SubtractiveScoring", "Pacemaker", "NPSGraphAtTop" }
-=======
 			local vals = { "Pacemaker", "NPSGraphAtTop" }
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 
 			-- if not WideScreen (traditional DDR cabinets running at 640x480)
 			-- remove the last two choices to be appended an additional OptionRow (GameplayExtrasB below).
@@ -868,12 +864,6 @@ local Overrides = {
 	-------------------------------------------------------------------------
 	TimingWindows = {
 		Values = function()
-<<<<<<< HEAD
-			return {
-				{true,true,true,true,true},
-				{true,true,true,false,false},
-			}
-=======
 			if SL.Global.GameMode == "Casual" then
 				return {
 					{true,true,true,true,true},
@@ -887,7 +877,6 @@ local Overrides = {
 					{false,false,true,true,true}, -- W1s + W2s
 				}
 			end
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 		end,
 		Choices = function()
 			local tns = "TapNoteScore" .. (SL.Global.GameMode=="ITG" and "" or SL.Global.GameMode)
@@ -895,13 +884,10 @@ local Overrides = {
 			if SL.Global.GameMode=="Casual" then
 				local idx = 2
 				t[idx] = THEME:GetString(tns,"W4").."s + "..t[idx-1]
-<<<<<<< HEAD
-=======
 			else
 				t[2] = THEME:GetString(tns,"W5").."s"
 				t[3] = THEME:GetString(tns,"W4").."s + "..t[2]
 				t[4] = THEME:GetString(tns,"W1").."s + "..THEME:GetString(tns,"W2").."s"
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 			end
 			return t
 		end,
@@ -909,11 +895,7 @@ local Overrides = {
 			local mods, playeroptions = GetModsAndPlayerOptions(pn)
 			-- First determine the set of actual enabled windows.
 			local windows = {true,true,true,true,true}
-<<<<<<< HEAD
-			if SL.Global.Gamemode == "Casual" then
-=======
 			if SL.Global.GameMode == "Casual" then
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 				windows[4] = false
 				windows[5] = false
 				list[2] = true
@@ -1041,13 +1023,8 @@ local Overrides = {
 	-------------------------------------------------------------------------
 	ScreenAfterPlayerOptions = {
 		Values = function()
-<<<<<<< HEAD
-			local choices = { "Gameplay", "Select Music", "Options2", "Options3"  }
-			if SL.Global.MenuTimer.ScreenSelectMusic < 1  or SL.Global.MusicWheelLocked == true then table.remove(choices, 2) end
-=======
 			local choices = { "Gameplay", "Select Music", "Options2", "Options3", "Options4"  }
 			if SL.Global.MenuTimer.ScreenSelectMusic < 1 or SL.Global.MusicWheelLocked == true then table.remove(choices, 2) end
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 			return choices
 		end,
 		OneChoiceForAllPlayers = true,
@@ -1069,13 +1046,8 @@ local Overrides = {
 	-------------------------------------------------------------------------
 	ScreenAfterPlayerOptions2 = {
 		Values = function()
-<<<<<<< HEAD
-			local choices = { "Gameplay", "Select Music", "Options1", "Options3"  }
-			if SL.Global.MenuTimer.ScreenSelectMusic < 1  or SL.Global.MusicWheelLocked == true	 then table.remove(choices, 2) end
-=======
 			local choices = { "Gameplay", "Select Music", "Options1", "Options3", "Options4"  }
 			if SL.Global.MenuTimer.ScreenSelectMusic < 1 or SL.Global.MusicWheelLocked == true then table.remove(choices, 2) end
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 			return choices
 		end,
 		OneChoiceForAllPlayers = true,
@@ -1098,13 +1070,8 @@ local Overrides = {
 	-- this is so dumb; I need to find time to completely rewrite ScreenPlayerOptions :(
 	ScreenAfterPlayerOptions3 = {
 		Values = function()
-<<<<<<< HEAD
-			local choices = { "Gameplay", "Select Music", "Options1", "Options2"  }
-			if SL.Global.MenuTimer.ScreenSelectMusic < 1  or SL.Global.MusicWheelLocked == true then table.remove(choices, 2) end
-=======
 			local choices = { "Gameplay", "Select Music", "Options1", "Options2", "Options4"  }
 			if SL.Global.MenuTimer.ScreenSelectMusic < 1 or SL.Global.MusicWheelLocked == true then table.remove(choices, 2) end
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 			return choices
 		end,
 		OneChoiceForAllPlayers = true,

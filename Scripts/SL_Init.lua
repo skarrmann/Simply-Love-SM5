@@ -13,12 +13,8 @@ local PlayerDefaults = {
 				NoteSkin = nil,
 				NoteSkinVariant = nil,
 				Mini = "0%",
-<<<<<<< HEAD
-				BackgroundFilter = "Darker",
-=======
 				Spacing = "0%",
 				BackgroundFilter = 0,
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 				VisualDelay = "0ms",
 
 				HideTargets = false,
@@ -42,13 +38,9 @@ local PlayerDefaults = {
 				HideLookahead = false,
 				MeasureLines = "Off",
 				DataVisualizations = "Step Statistics",
-<<<<<<< HEAD
-				TargetScore = 11,
-=======
 				StepStatsExtra = "None",
 				TargetScore = "Personal best",
 				TargetScoreNumber = 100,
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 				ActionOnMissedTarget = "Nothing",
 				Pacemaker = false,
 				LifeMeterType = "Standard",
@@ -56,11 +48,8 @@ local PlayerDefaults = {
 				JudgmentTilt = false,
 				TiltMultiplier = 1,
 				ColumnCues = true,
-<<<<<<< HEAD
-=======
 				ColumnCountdown = false,
 				ShowHeldMiss = false,
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 				DisplayScorebox = true,
 
 				ErrorBar = "None",
@@ -186,10 +175,7 @@ local GlobalDefaults = {
 				PlayerOptions  = Branch.GameplayScreen(),
 				PlayerOptions2 = Branch.GameplayScreen(),
 				PlayerOptions3 = Branch.GameplayScreen(),
-<<<<<<< HEAD
-=======
 				PlayerOptions4 = Branch.GameplayScreen(),
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 			}
 			self.ContinuesRemaining = ThemePrefs.Get("NumberOfContinuesAllowed") or 0
 			self.GameMode = ThemePrefs.Get("DefaultGameMode") or "ITG"

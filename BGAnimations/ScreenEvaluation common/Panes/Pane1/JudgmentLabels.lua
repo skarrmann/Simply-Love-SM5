@@ -87,13 +87,9 @@ end
 for index, label in ipairs(RadarCategories) do
 	-- Replace hands with the Routine Score if we're in routine mode
 	if index == 1 and (styletype == "TwoPlayersSharedSides") then
-<<<<<<< HEAD
-		t[#t+1] = LoadFont("Wendy/_wendy small")..{
-=======
 		t[#t+1] = LoadFont(ThemePrefs.Get("ThemeFont") == "Common" and "Wendy/_wendy small"
 						or ThemePrefs.Get("ThemeFont") == "Mega" and "Mega/_mega font"
 						or ThemePrefs.Get("ThemeFont") == "Unprofessional" and "Unprofessional/_unprofessional small")..{
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 			Text=controller == PLAYER_1 and "P1" or "P2",
 			InitCommand=function(self) self:zoom(0.5):horizalign(right) end,
 			BeginCommand=function(self)
@@ -105,11 +101,7 @@ for index, label in ipairs(RadarCategories) do
 	else
 		local performance = stats:GetRadarActual():GetValue( "RadarCategory_"..firstToUpper(EnglishRadarCategories[label]) )
 		local possible = stats:GetRadarPossible():GetValue( "RadarCategory_"..firstToUpper(EnglishRadarCategories[label]) )
-<<<<<<< HEAD
-		t[#t+1] = LoadFont("Common Normal")..{
-=======
 		t[#t+1] = LoadFont(ThemePrefs.Get("ThemeFont") .. " Normal")..{
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 			Text=label,
 			InitCommand=function(self) self:zoom(0.833):horizalign(right) end,
 			BeginCommand=function(self)

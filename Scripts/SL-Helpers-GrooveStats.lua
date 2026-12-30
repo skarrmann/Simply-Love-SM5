@@ -58,11 +58,7 @@ end
 -- args: any, arguments that will be made accesible to the callback function. This
 --       can of any type as long as the callback knows what to do with it.
 RequestResponseActor = function(x, y)
-<<<<<<< HEAD
-	local url_prefix = "https://apiservice.groovestats.com/api/"
-=======
 	local url_prefix = GrooveStatsURL()
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 
 	return Def.ActorFrame{
 		InitCommand=function(self)
@@ -1039,10 +1035,7 @@ CreateGrooveStatsPlayerOptionKeys = function()
 		}),
 		["HideEarlyDecentWayOffJudgments"] = CreateKey("boolean"),
 		["HideEarlyDecentWayOffFlash"] = CreateKey("boolean"),
-<<<<<<< HEAD
-=======
 		["ShowEarlyDecentWayOffColumn"] = CreateKey("boolean"),
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 		["ShowFaPlusWindow"] = CreateKey("boolean"),
 		["ShowExScore"] = CreateKey("boolean"),
 		["ShowFaPlusPane"] = CreateKey("boolean"),
@@ -1140,13 +1133,7 @@ GetPlayerOptionsJsonForGrooveStats = function(player)
 	local visualDelay = SL[pn].ActiveModifiers.VisualDelay:gsub("ms","")/1
 
 	-- Similarly, BackgroundFilter has options that directly map to numbers.
-<<<<<<< HEAD
-	local FilterAlpha = BackgroundFilterValues()
-	local value = FilterAlpha[SL[pn].ActiveModifiers.BackgroundFilter]
-	local backgroundFilter = value and value or 0
-=======
 	local backgroundFilter = SL[pn].ActiveModifiers.BackgroundFilter or 0
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 
 	-- HideLookeahead is stored as a boolean in SL, but we want to save it as
 	-- a number in GrooveStats.\
@@ -1221,18 +1208,7 @@ SetPlayerOptionsJsonFromGroovestats = function(player, jsonStr)
 					elseif key == "VisualDelay" then
 						SL[pn].ActiveModifiers[key] = value.."ms"
 					elseif key == "BackgroundFilter" then
-<<<<<<< HEAD
-						local FilterAlpha = BackgroundFilterValues()
-						-- Check if the value exists in the FilterAlpha table.
-						for filterName, alpha in pairs(FilterAlpha) do
-							if alpha == value then
-								SL[pn].ActiveModifiers[key] = filterName
-								break
-							end
-						end
-=======
 						SL[pn].ActiveModifiers[key] = value
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 					elseif key == "HideLookahead" then
 						SL[pn].ActiveModifiers[key] = (value > 0) and true or false
 					else
@@ -1286,8 +1262,4 @@ SetPlayerOptionsJsonFromGroovestats = function(player, jsonStr)
 		GAMESTATE:GetPlayerState(player):SetPlayerOptions("ModsLevel_Preferred", playerOptionsString)
 		SL[pn].ActiveModifiers.PlayerOptionsString = playerOptionsString
 	end
-<<<<<<< HEAD
 end
-=======
-end
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9

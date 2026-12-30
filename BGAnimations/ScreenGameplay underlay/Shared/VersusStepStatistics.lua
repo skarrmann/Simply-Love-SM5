@@ -32,11 +32,7 @@ local determineFilterAlphas = function()
     local alphas = {}
     for player in ivalues(Players) do
         local pn = ToEnumShortString(player)
-<<<<<<< HEAD
-        alphas[player] = clamp(FilterAlpha[SL[pn].ActiveModifiers.BackgroundFilter]/100 or 0, 0.25, 0.9)
-=======
         alphas[player] = clamp((SL[pn].ActiveModifiers.BackgroundFilter or 0)/100, 0.25, 0.9)
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
     end
     return alphas
 end

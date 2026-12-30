@@ -51,19 +51,11 @@ local max_error = 0 -- Temporary fix for non rounded max error until mainline SL
 for t in ivalues(sequential_offsets) do
 	-- the first value in t is CurrentMusicSeconds when the offset occurred, which we don't need here
 	-- the second value in t is the offset value or the string "Miss"
-<<<<<<< HEAD
-	-- the third value in t flags auto-judged pump notes (hold heads and ticks);
-	-- we skip those here since they aren't actually timed
-	local val = t[2]
-
-	if val ~= "Miss" and not t[3] then
-=======
 	-- the ninth value in t flags auto-judged pump notes (hold heads and ticks);
 	-- we skip those here since they aren't actually timed
 	local val = t[2]
 
 	if val ~= "Miss" and not t[9] then
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 		count = count + 1
 
 		-- check if this is the highest error amount
@@ -93,11 +85,7 @@ if count > 0 then
 		local sum_diff_squared = 0
 		for t in ivalues(sequential_offsets) do
 			local val = t[2]
-<<<<<<< HEAD
-			if val ~= "Miss" and not t[3] then
-=======
 			if val ~= "Miss" and not t[9] then
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 				sum_diff_squared = sum_diff_squared + math.pow((val - avg_offset), 2)
 			end
 		end

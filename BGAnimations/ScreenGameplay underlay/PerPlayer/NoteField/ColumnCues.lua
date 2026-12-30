@@ -36,11 +36,7 @@ local Update = function(self, delta)
 	local topScreen = SCREENMAN:GetTopScreen()
 	if topScreen and topScreen.IsPaused and topScreen:IsPaused() then return end
 
-<<<<<<< HEAD
-	if curIndex <= #columnCues then
-=======
 	if columnCues ~= nil and curIndex <= #columnCues then
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 		local curTime = playerState:GetSongPosition():GetMusicSecondsVisible()
 		local columnCue = columnCues[curIndex]
 		local startTime = columnCue.startTime
@@ -101,11 +97,8 @@ local af = Def.ActorFrame{
 			steps = GAMESTATE:GetCurrentSteps(player)
 		end
 
-<<<<<<< HEAD
-=======
 		-- Ensure that SL[pn].Streams.ColumnCues is populated. This will skip
 		-- parsing if SL[pn].Streams is already up to date.
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 		ParseColumnCues(steps, pn)
 
 		playerState = GAMESTATE:GetPlayerState(player)

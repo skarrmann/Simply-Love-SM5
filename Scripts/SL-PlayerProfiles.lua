@@ -234,11 +234,6 @@ LoadProfileCustom = function(profile, dir)
 					-- use the PlayerOptions interface to set FailSetting() using the default FailType setting from
 					-- the operator menu's Advanced Options
 					GAMESTATE:GetPlayerState(player):GetPlayerOptions("ModsLevel_Preferred"):FailSetting( GetDefaultFailType() )
-<<<<<<< HEAD
-					
-=======
-
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 					-- Finally extract out the PlayerOptionsString by the fetching it from the engine
 					-- Update the SL table so that this PlayerOptionsString value is easily accessible throughout the theme
 					SL[pn].PlayerOptionsString = GAMESTATE:GetPlayerState(player):GetPlayerOptionsString("ModsLevel_Preferred")

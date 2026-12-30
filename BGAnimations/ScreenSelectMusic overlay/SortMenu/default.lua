@@ -11,10 +11,7 @@ local sortmenu_input    = LoadActor("SortMenu_InputHandler.lua", sort_wheel)
 -- input handlers for TestInput and Leaderboards are similarly complex
 local testinput_input   = LoadActor("TestInput_InputHandler.lua")
 local leaderboard_input = LoadActor("Leaderboard_InputHandler.lua")
-<<<<<<< HEAD
-=======
 local acleaderboard_input = LoadActor("ACLeaderboard_InputHandler.lua")
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 
 -- logic for song search is also in its own file
 local SongSearchSettings = LoadActor("../SongSearch/SongSearchSettings.lua")
@@ -417,10 +414,7 @@ local t = Def.ActorFrame {
 			{ { "", "GoBack" }, PREFSMAN:GetPreference("ThreeKeyNavigation") },
 			{ {"NextPlease", "SwitchProfile"}, ThemePrefs.Get("AllowScreenSelectProfile") },
 			{ {"GrooveStats", "Leaderboard"}, function() return GAMESTATE:GetCurrentSong() ~= nil end },
-<<<<<<< HEAD
-=======
 			{ {"ArrowCloud", "ACLeaderboard"}, function() return GAMESTATE:GetCurrentSong() ~= nil end },
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 			{ {"WhereforeArtThou", "SongSearch"}, not GAMESTATE:IsCourseMode() and ThemePrefs.Get("KeyboardFeatures") },
 			{ {"ImLovinIt", "AddFavorite"}, function() return GAMESTATE:GetCurrentSong() ~= nil end},
 			{ {"MixTape", "Preferred"}, AddFavorites },

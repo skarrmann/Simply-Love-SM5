@@ -22,11 +22,7 @@ and SL.P1.ActiveModifiers.DataVisualizations == "Step Statistics"
 and SL.P2.ActiveModifiers.DataVisualizations == "Step Statistics")
 -- -----------------------------------------------------------------------
 local mods = SL[pn].ActiveModifiers
-<<<<<<< HEAD
-local FilterAlpha = clamp(BackgroundFilterValues()[mods.BackgroundFilter]/100 or 0, 0.25, 1)
-=======
 local FilterAlpha = clamp(mods.BackgroundFilter/100 or 0, 0.25, 1)
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 -- max_seconds is how many seconds of a stepchart we want visualized on-screen at once.
 -- For very long songs (longer than, say, 10 minutes) the density graph becomes too
 -- horizontally compressed (squeezed in, so to speak) and it's dificult to get any useful
@@ -142,14 +138,9 @@ local text = LoadFont(ThemePrefs.Get("ThemeFont") .. " Normal")..{
 			end
 		end
 
-<<<<<<< HEAD
-		self:y( -self:GetHeight()/2 - 2 )
-		self:settext( ("%s: %g"):format(THEME:GetString(Branch.GameplayScreen(), "PeakNPS"), round(my_peak * SL.Global.ActiveModifiers.MusicRate,2)) )
-=======
 		self:y( -self:GetHeight()/2 + 5 )
 		self:settext( ("%s/%s: %g/%g"):format(THEME:GetString("ScreenGameplay", "PeakNPS"),THEME:GetString("ScreenGameplay", "eBPM"), round(my_peak * SL.Global.ActiveModifiers.MusicRate,2),round(my_peak *15* SL.Global.ActiveModifiers.MusicRate,0)) )
 		self:maxwidth(190)
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 	end,
 }
 

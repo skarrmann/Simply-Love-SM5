@@ -125,11 +125,7 @@ return Def.ActorFrame{
 	},	
 
 	--STEPS label
-<<<<<<< HEAD
-	LoadFont("Common Normal")..{
-=======
 	LoadFont(ThemePrefs.Get("ThemeFont") .. " Normal")..{
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 		Text=GAMESTATE:IsCourseMode() and THEME:GetString("ScreenSelectCourse", "SongNumber"):format(1) or Screen.String("STEPS"),
 		InitCommand=function(self)
 			self:diffuse(0,0,0,1):horizalign(left):x(30):maxwidth(40):zoom(0.8)

@@ -5,14 +5,6 @@ local NoteFieldIsCentered = (GetNotefieldX(player) == _screen.cx)
 
 local style = GAMESTATE:GetCurrentStyle():GetName()
 
-<<<<<<< HEAD
-local FilterAlpha = BackgroundFilterValues()
-local alpha = clamp(FilterAlpha[SL[ToEnumShortString(player)].ActiveModifiers.BackgroundFilter]/100 or 0, 0.25, 0.9)
-if style ~= "double" then
-	return Def.Quad{
-		InitCommand=function(self)
-			self:diffuse(0, 0, 0, alpha):setsize(width, _screen.h):y(-header_height)
-=======
 local alpha = clamp(mods.BackgroundFilter/100 or 0, 0.25, 0.9)
 if style ~= "double" then
 	return Def.Quad{
@@ -26,7 +18,6 @@ if style ~= "double" then
 			else
 				self:faderight(0.1)
 			end
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 		end
 	end
 	}

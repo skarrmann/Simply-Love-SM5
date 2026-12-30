@@ -68,25 +68,6 @@ local GetText = function()
 	if SL.Global.SimplyLoveLatestVersion then
 		newer_sl_exists = IsNewer(SL.Global.SimplyLoveLatestVersion, sl_parts)
 	end
-<<<<<<< HEAD
-
-	local newer_itgmania_exists = false
-	local itgmania_parts = GetProductVersion()
-	if SL.Global.ITGmaniaLatestVersion then
-		newer_itgmania_exists = IsNewer(SL.Global.ITGmaniaLatestVersion, itgmania_parts)
-	end
-
-
-	local text = ("%s%s%s\n%s%s\n%s"):format(
-		sl_name,  (sl_version and (" v" .. sl_version) or ""), (newer_sl_exists and " ("..table.concat(SL.Global.SimplyLoveLatestVersion, ".").." Available📥)" or ""),
-		sm_version, (newer_itgmania_exists and " (" .. table.concat(SL.Global.ITGmaniaLatestVersion, ".") .." Available📥)" or ""),
-		song_stats
-	)
-	return text
-end
-
-return LoadFont("Common Normal")..{
-=======
 
 	local newer_itgmania_exists = false
 	local itgmania_parts = GetProductVersion()
@@ -104,7 +85,6 @@ return LoadFont("Common Normal")..{
 end
 
 return LoadFont(ThemePrefs.Get("ThemeFont") .. " Normal")..{
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 	Text=GetText(),
 	InitCommand=function(self)
 		self:zoom(0.8):y(-150):diffusealpha(0)

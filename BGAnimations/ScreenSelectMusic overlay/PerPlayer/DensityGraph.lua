@@ -10,8 +10,6 @@ local autoStyle = ThemePrefs.Get("PreferredStyle")=="auto"
 -- Height and width of the density graph.
 local height = 64
 local width = IsUsingWideScreen() and 286 or 276
-<<<<<<< HEAD
-=======
 
 local marquee_index
 local text_table = {}
@@ -27,7 +25,6 @@ local function CloseFolder()
 	wheel:Move(0)
 end
 
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 if autoStyle then
 	width = 352
 end
@@ -38,12 +35,6 @@ local showPatternInfo = false
 local af = Def.ActorFrame{
 	InitCommand=function(self)
 		self:visible( GAMESTATE:IsHumanPlayer(player) )
-<<<<<<< HEAD
-		self:xy(_screen.cx-182, _screen.cy+23)
-		if autoStyle then
-			self:xy(IsUsingWideScreen() and  _screen.cx-170 or  _screen.cx-176, _screen.cy+20):zoom(0.91)
-		end
-=======
 		self:x(_screen.cx-182)
 		if #GAMESTATE:GetHumanPlayers() == 1 then 
 			self:y(_screen.cy+62)
@@ -69,7 +60,6 @@ local af = Def.ActorFrame{
 		else
 			self:y(_screen.cy+23)
 		end
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 		if player == PLAYER_2 then
 			self:addy(autoStyle and height+11 or height+24)
 		end
@@ -194,11 +184,7 @@ af2[#af2]["CurrentSteps"..pn.."ChangedMessageCommand"] = nil
 
 -- The Peak NPS text
 local peakNPSText = THEME:GetString(Branch.GameplayScreen(), "PeakNPS")
-<<<<<<< HEAD
-af2[#af2+1] = LoadFont("Common Normal")..{
-=======
 af2[#af2+1] = LoadFont(ThemePrefs.Get("ThemeFont") .. " Normal")..{
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 	Name="NPS",
 	Text="",
 	InitCommand=function(self)
@@ -348,15 +334,11 @@ af2[#af2+1] = Def.ActorFrame{
 		if GAMESTATE:GetNumSidesJoined() == 2 then
 			self:y(0)
 		else
-<<<<<<< HEAD
-			self:y((autoStyle and 74 or 88) * (player == PLAYER_1 and 1 or -1))
-=======
 			if player == PLAYER_1 then
 				self:y(autoStyle and 76 or 62)
 			else
 				self:y(autoStyle and -132 or -118)
 			end
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 		end
 		self:visible(GAMESTATE:GetNumSidesJoined() == 1)
 	end,
@@ -365,15 +347,11 @@ af2[#af2+1] = Def.ActorFrame{
 		if GAMESTATE:GetNumSidesJoined() == 2 then
 			self:y(0)
 		else
-<<<<<<< HEAD
-			self:y((autoStyle and 74 or 88) * (player == PLAYER_1 and 1 or -1))
-=======
 			if player == PLAYER_1 then
 				self:y(38 + 24)
 			else
 				self:y((autoStyle and 74 or 88) * (player == PLAYER_1 and 1 or -1))
 			end
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 		end
 	end,
 	PlayerUnjoinedMessageCommand=function(self, params)
@@ -409,11 +387,7 @@ local layout = {
 }
 
 local colSpacing = autoStyle and 200 or 150
-<<<<<<< HEAD
-local rowSpacing = 20
-=======
 local rowSpacing = 17
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 local noneText = THEME:GetString("SLPlayerOptions", "None")
 local totalStreamText = THEME:GetString("SLPlayerOptions", "TotalStream")
 
@@ -429,13 +403,8 @@ for i, row in ipairs(layout) do
 				if col == "Total Stream" then
 					self:maxwidth(100)
 				end
-<<<<<<< HEAD
-				self:xy(-width/2 + 40, -height/2 + 13)
-				self:addx((j-1)*colSpacing )
-=======
 				self:xy(-width/2 + 40, -height/2 + 10)
 				self:addx((j-1)*colSpacing)
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 				self:addy((i-1)*rowSpacing)
 			end,
 			HideCommand=function(self)

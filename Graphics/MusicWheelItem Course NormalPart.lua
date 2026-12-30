@@ -30,11 +30,7 @@ local af =  Def.ActorFrame{
 				else
 					self:diffuserightedge(DarkUI() and {1, 0.5, 0.5, 0.5} or {80 / 255, 20 / 255, 27 / 255, 1})
 				end
-<<<<<<< HEAD
-				if ThemePrefs.Get("VisualStyle") == "SRPG10" or ThemePrefs.Get("VisualStyle") == "Technique" then
-=======
 				if ThemePrefs.Get("VisualStyle") == "SRPG10" or ThemePrefs.Get("VisualStyle") == "Technique" or ThemePrefs.Get("VisualStyle") == "Transistor" then
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 					self:diffusealpha(0.5)
 				end
 			end

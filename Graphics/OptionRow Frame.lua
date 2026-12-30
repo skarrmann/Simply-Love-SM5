@@ -114,11 +114,7 @@ t[#t+1] = Def.Quad {
 -- in the hours to implement a proper fix and the community will surely be better for it. :)
 -- -----------------------------------------------------------------------
 
-<<<<<<< HEAD
-local rows_with_proxies = { "NoteSkin", "NoteSkinVariant", "JudgmentGraphic", "ComboFont", "HoldJudgment", "MusicRate" }
-=======
 local rows_with_proxies = { "NoteSkin", "NoteSkinVariant", "JudgmentGraphic", "HeldGraphic", "ComboFont", "HoldJudgment", "MusicRate" }
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 
 for player in ivalues( GAMESTATE:GetHumanPlayers() ) do
 	local pn = ToEnumShortString(player)

@@ -46,8 +46,6 @@ return Def.Actor{
 			-- Store "Miss" for misses (including checkpoint misses, which the engine
 			-- reports with a meaningless 0ms offset); store the engine's offset otherwise.
 			local offset = (tns == "TapNoteScore_Miss" or tns == "TapNoteScore_CheckpointMiss") and "Miss" or params.TapNoteOffset
-<<<<<<< HEAD
-=======
 			
 			-- Track worst window a hit happened in
 			if offset ~= "Miss" then
@@ -56,7 +54,6 @@ return Def.Actor{
 					worst_window = window
 				end
 			end
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 
 			-- A note you don't have to hit. Pump hold heads/ticks.
 			local is_autohit = false
@@ -73,9 +70,6 @@ return Def.Actor{
 				end
 				is_autohit = found_note and only_hold_heads
 			end
-<<<<<<< HEAD
-
-=======
 			
 			-- Store which arrow the tap was on
 			local arrow = 0
@@ -114,7 +108,6 @@ return Def.Actor{
 				end
 			end
 			
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 			local courseOffset = 0
 			if GAMESTATE:IsCourseMode() then
 				local curCourseSong = GAMESTATE:GetCourseSongIndex()
@@ -127,14 +120,10 @@ return Def.Actor{
 
 			-- Store judgment offsets (including misses) in an indexed table as they occur.
 			-- Also store the CurMusicSeconds for Evaluation's scatter plot.
-<<<<<<< HEAD
-			sequential_offsets[#sequential_offsets+1] = { courseOffset + GAMESTATE:GetCurMusicSeconds(), offset, is_autohit }
-=======
 			sequential_offsets[#sequential_offsets+1] = { courseOffset + GAMESTATE:GetCurMusicSeconds(), offset, arrow, isStream, foot, hitEarly, earlyOffset, heldMiss, is_autohit }
 			hitEarly = false
 			heldMiss = false
 			earlyOffset = 0
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 		end
 	end,
 	OffCommand=function(self)

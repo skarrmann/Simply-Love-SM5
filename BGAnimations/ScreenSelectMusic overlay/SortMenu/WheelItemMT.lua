@@ -71,11 +71,7 @@ return {
 				-- top text
 				Def.BitmapText{
 					Name="top text",
-<<<<<<< HEAD
-					Font="Common Normal",
-=======
 					Font=ThemePrefs.Get("ThemeFont") .. " Normal",
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 					InitCommand=function(subself)
 						self.top_text = subself
 						subself:zoom(1.15):xy(33,-8):diffusealpha(0)
@@ -95,11 +91,7 @@ return {
 				-- bottom text
 				Def.BitmapText{
 					Name="bottom text",
-<<<<<<< HEAD
-					Font="Common Bold",
-=======
 					Font=ThemePrefs.Get("ThemeFont") .. " Bold",
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 					InitCommand=function(subself)
 						self.bottom_text = subself
 						subself:zoom(0.8):y(10):diffusealpha(0):maxwidth(405)

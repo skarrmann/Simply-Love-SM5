@@ -8,11 +8,8 @@
 
 local args = ...
 local noteskin_name = args.noteskin_name or ""
-<<<<<<< HEAD
-=======
 local offset = args.offset or 0
 local quant = args.quant or 0
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 local using_variant = args.using_variant or false
 local actor_name_prefix = using_variant and "NoteSkinVariant_" or "NoteSkin_"
 -- prepare a dummy Actor using the name of NoteSkin in case errors are
@@ -78,10 +75,6 @@ if okay and noteskin_actor then
 	end
 
 	return noteskin_actor..{
-<<<<<<< HEAD
-		Name=actor_name_prefix..noteskin_name,
-		InitCommand=function(self) self:visible(false) end
-=======
 		Name=actor_name_prefix..noteskin_name.."_arrow_"..column,
 		InitCommand=function(self)
 			self:visible(false):addx(offset)
@@ -90,7 +83,6 @@ if okay and noteskin_actor then
 	
 			self:texturetranslate(spacingX*quant,spacingY*quant)
 		end
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 	}
 end
 

@@ -364,23 +364,18 @@ SL_CustomPrefs.Get = function()
 			},
 			Values = { "Always", "Sometimes", "Never" }
 		},
-<<<<<<< HEAD
-=======
     
 		EnableOnlineLobbies = {
 			Default = false,
 			Choices =  { THEME:GetString("ThemePrefs","Yes"), THEME:GetString("ThemePrefs", "No") },
 			Values  = { true, false }
 		},
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 
 		EnableOnlineLobbies = {
 			Default = false,
 			Choices =  { THEME:GetString("ThemePrefs","Yes"), THEME:GetString("ThemePrefs", "No") },
 			Values  = { true, false }
 		},
-<<<<<<< HEAD
-=======
 
 		-- - - - - - - - - - - - - - - - - - - -
 		-- new Zmod stuff
@@ -450,7 +445,6 @@ SL_CustomPrefs.Get = function()
 			Choices = { THEME:GetString("ThemePrefs", "Yes"), THEME:GetString("ThemePrefs", "No") },
 			Values = { true, false }
 		}
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 	}
 end
 

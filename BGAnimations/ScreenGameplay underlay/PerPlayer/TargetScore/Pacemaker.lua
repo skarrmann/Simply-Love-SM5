@@ -33,11 +33,7 @@ end
 
 local pacemaker = Def.BitmapText{
 	Name="Pacemaker" .. pn,
-<<<<<<< HEAD
-	Font="Common Bold",
-=======
 	Font=ThemePrefs.Get("ThemeFont") .. " Bold",
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 	JudgmentMessageCommand=function(self)
 		self:queuecommand("Update")
 	end,

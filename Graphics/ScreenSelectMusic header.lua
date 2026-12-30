@@ -18,15 +18,12 @@ end
 
 local UpdateTimer = function(af, dt)
 	local seconds = GetTimeSinceStart() - (SL.Global.TimeAtSessionStart or GetTimeSinceStart())
-<<<<<<< HEAD
-=======
 	local totalTime = 0
 	local anyPlayer = "P1"
 	if #SL["P1"].Stages.Stats == 0 then anyPlayer = "P2" end
 	for i,stats in pairs( SL[anyPlayer].Stages.Stats ) do
 		totalTime = totalTime + (stats and stats.duration or 0)
 	end
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 
 	-- if this game session is less than 1 hour in duration so far
 	if seconds < 3600 then

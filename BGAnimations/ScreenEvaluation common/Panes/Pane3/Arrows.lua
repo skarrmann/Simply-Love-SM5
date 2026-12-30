@@ -52,13 +52,10 @@ local row_height = box_height/#rows
 
 local af = Def.ActorFrame{}
 af.InitCommand=function(self) self:xy((styletype == "TwoPlayersSharedSides" and not routineStatus) and -102 or -104, _screen.cy-40) end
-<<<<<<< HEAD
-=======
 af.GraphCommand=function(self, params)
 	activeGraph = params.graph
 	self:playcommand("Update")
 end
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 
 
 for i, column in ipairs( cols ) do
@@ -102,11 +99,7 @@ for i, column in ipairs( cols ) do
 			local judgementText = 0
 			judgementText =SL[pn].Stages.Stats[SL.Global.Stages.PlayedThisGame + 1].column_judgments[i][judgment]
 
-<<<<<<< HEAD
-			af[#af+1] = LoadFont("Common Normal")..{
-=======
 			af[#af+1] = LoadFont(ThemePrefs.Get("ThemeFont") .. " Normal")..{
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 				Text=judgementText,
 				InitCommand=function(self)
 					self:xy(_x, j*row_height + 4)
@@ -114,8 +107,6 @@ for i, column in ipairs( cols ) do
 					if j == #rows then miss_bmt = self else judge_bmt[j] = self end
 				end
 			}
-<<<<<<< HEAD
-=======
 			
 			if track_earlyjudgments and j ~= 1 then
 				-- the number of early judgments for this column
@@ -132,7 +123,6 @@ for i, column in ipairs( cols ) do
 				}
 			end
 
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 			if judgment == "W4" or judgment == "W5" then
 				af[#af+1] = LoadFont(ThemePrefs.Get("ThemeFont") .. " Normal")..{
 					Text=SL[pn].Stages.Stats[SL.Global.Stages.PlayedThisGame + 1].column_judgments[i]["Early"][judgment],

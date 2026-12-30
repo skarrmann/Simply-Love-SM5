@@ -1,7 +1,5 @@
 local player = ...
 
-<<<<<<< HEAD
-=======
 local AwardMap = {
 	["StageAward_FullComboW1"] = 1,
 	["StageAward_FullComboW2"] = 2,
@@ -14,7 +12,6 @@ local AwardMap = {
 	-- FullComboW4 technically doesn't exist, but we create it on the fly below.
 	["StageAward_FullComboW4"] = 4,
 }
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 local styletype = ToEnumShortString(GAMESTATE:GetCurrentStyle():GetStyleType())
 
 local playerStats = STATSMAN:GetCurStageStats():GetPlayerStageStats(player)

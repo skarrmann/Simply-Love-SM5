@@ -108,9 +108,6 @@ for index, RCType in ipairs(RadarCategories.Types) do
 	-- If ShowExScore and ShowHardEXScore - marquee between white ITG score and pink H.EX score
 	-- else show EX score in (judgment window color)
 	local percent = nil
-<<<<<<< HEAD
-	if styletype == "TwoPlayersSharedSides" then
-=======
 	local percentHardEX = nil
 
 	if SL[pn].ActiveModifiers.ShowExScore and SL[pn].ActiveModifiers.ShowHardEXScore then
@@ -121,7 +118,6 @@ for index, RCType in ipairs(RadarCategories.Types) do
 
 		percentHardEX = CalculateHardExScore(player, counts)
 	elseif SL[pn].ActiveModifiers.ShowExScore then
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 		local PercentDP = pss:GetPercentDancePoints()
 		percent = FormatPercentScore(PercentDP)
 		-- Format the Percentage string, removing the % symbol
@@ -138,55 +134,32 @@ for index, RCType in ipairs(RadarCategories.Types) do
 	end
 
 	if index == 1 then
-<<<<<<< HEAD
-		if (styletype == "TwoPlayersSharedSides") then
-
-			-- Format the Percentage string, removing the % symbol
-			percent = percent:gsub("%%", "")
-			t[#t+1] = LoadFont("Wendy/_wendy white")..{
-				Name="Percent",
-				Text=percent,
-=======
 		local showHardEX = true
 
 		if (styletype == "TwoPlayersSharedSides") then
 			t[#t+1] = LoadFont(ThemePrefs.Get("ThemeFont") .. " Bold")..{
 				Name="Percent",
 				Text=("%.2f"):format(percent),
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 				InitCommand=function(self)
 					self:horizalign(right):zoom(0.4)
 					self:x( ((controller == PLAYER_1) and -114) or 286 )
 					self:y(47)
 					self:diffuse( (controller == PLAYER_1) and Color.Blue or Color.Red)
 				end
-<<<<<<< HEAD
-		}
-		else
-			t[#t+1] = LoadFont("Wendy/_wendy white")..{
-=======
 			}
 		else
 			t[#t+1] = LoadFont(ThemePrefs.Get("ThemeFont") .. " Bold")..{
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 				Name="Percent",
 				Text=("%.2f"):format(percent),
 				InitCommand=function(self)
 					self:horizalign(right):zoom(0.4)
 					self:x( ((controller == PLAYER_1) and -114) or 286 )
 					self:y(47)
-<<<<<<< HEAD
-					
-=======
-
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 					if SL[pn].ActiveModifiers.ShowExScore then
 						self:diffuse(Color.White)
 					else
 						self:diffuse( SL.JudgmentColors[SL.Global.GameMode][1] )
 					end
-<<<<<<< HEAD
-=======
 				end,
 				BeginCommand=function(self)
 					self:playcommand("Marquee")
@@ -205,7 +178,6 @@ for index, RCType in ipairs(RadarCategories.Types) do
 						showHardEX = true
 					end
 					self:sleep(2):queuecommand("Marquee")
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 				end
 			}
 		end

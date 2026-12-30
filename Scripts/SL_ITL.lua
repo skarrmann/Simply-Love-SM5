@@ -6,8 +6,6 @@ IsItlSong = function(player)
 	local group = string.lower(song:GetGroupName())
 	local pn = ToEnumShortString(player)
 	return string.find(group, "itl online 2026") or string.find(group, "itl 2026") or SL[pn].ITLData["pathMap"][song_dir] ~= nil
-<<<<<<< HEAD
-=======
 end
 
 UpdatePathMap = function(player, hash)
@@ -22,7 +20,6 @@ UpdatePathMap = function(player, hash)
 			WriteItlFile(player)
 		end
 	end
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 end
 
 

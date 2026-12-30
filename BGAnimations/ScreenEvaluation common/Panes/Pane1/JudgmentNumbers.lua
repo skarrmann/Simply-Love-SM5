@@ -91,11 +91,7 @@ for index, RCType in ipairs(RadarCategories.Types) do
 		-- player performance value
 		-- use a RollingNumber to animate the count tallying up for visual effect
 		t[#t+1] = Def.RollingNumbers{
-<<<<<<< HEAD
-			Font="Wendy/_ScreenEvaluation numbers",
-=======
 			Font=ThemePrefs.Get("ThemeFont") .. " ScreenEval",
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 			InitCommand=function(self) self:zoom(0.5):horizalign(right):Load("RollingNumbersEvaluationB") end,
 			BeginCommand=function(self)
 				self:x( RadarCategories.x[ToEnumShortString(controller)] )
@@ -105,11 +101,7 @@ for index, RCType in ipairs(RadarCategories.Types) do
 		}
 
 		-- slash and possible value
-<<<<<<< HEAD
-		t[#t+1] = LoadFont("Wendy/_ScreenEvaluation numbers")..{
-=======
 		t[#t+1] = LoadFont(ThemePrefs.Get("ThemeFont") .. " ScreenEval")..{
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 			InitCommand=function(self) self:zoom(0.5):horizalign(right) end,
 			BeginCommand=function(self)
 				self:x( ((controller == PLAYER_1) and -114) or 286 )

@@ -157,11 +157,7 @@ af[#af+1] = LoadFont(ThemePrefs.Get("ThemeFont") .. " Normal")..{
 }
 
 -- remaining time label
-<<<<<<< HEAD
-af[#af+1] = LoadFont("Common Normal")..{
-=======
 af[#af+1] = LoadFont(ThemePrefs.Get("ThemeFont") .. " Normal")..{
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 	Text=("%s "):format( THEME:GetString(Branch.GameplayScreen(), "Remaining") ),
 	InitCommand=function(self)
 		if style ~= "double" then

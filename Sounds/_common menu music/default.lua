@@ -9,12 +9,8 @@ local songs = {
 	Stars  = "Shooting Star - faux VRC6 remix",
 	Thonk  = "Da Box of Kardboard Too (feat Naoki vs ZigZag) - TaroNuke Remix",
 	Technique = "Quaq",
-<<<<<<< HEAD
-	SRPG10  = "SRPG10"
-=======
 	SRPG10  = "SRPG10",
 	Transistor = "Signals"
->>>>>>> 6a711abb21db8b7d75affc1f7afa033592bff3d9
 }
 
 -- retrieve the current VisualStyle from the ThemePrefs system
